@@ -6,16 +6,17 @@
 import { slotsOf, type Booklet } from './booklet'
 import { CATALOG } from './catalog'
 import { GOALS } from './goals'
-import type { Lang, Localized } from './i18n'
+import { isSource, LANGS, type Lang, type Localized, type Source } from './i18n'
 import { INKS } from './ink'
 import { readableHash } from './link'
 import { CATEGORIES, type Category, type Field } from './page'
+import { answerIn } from './prompt'
 import { NAME, REPO, SITE_URL } from './site'
 import { parseWeek, weekId, weekRange, type Week } from './week'
 
 const EXAMPLE_WEEK = parseWeek('2027-W01')!
 
-const EXAMPLE_VALUES: Record<Lang, Record<string, Record<string, string>>> = {
+const EXAMPLE_VALUES: Record<Source, Record<string, Record<string, string>>> = {
   fr: {
     couverture: { intention: 'Finir ce que j’ai commencé' },
     objectifs: { objectifs: 'Envoyer le devis (mairie)\nCourir deux fois\nAppeler Léa' },
@@ -29,12 +30,12 @@ const EXAMPLE_VALUES: Record<Lang, Record<string, Record<string, string>>> = {
 }
 
 /** Le lien donné en exemple : l'objectif « semaine », avec quelques textes. */
-export function exampleBooklet(lang: Lang): Booklet {
+export function exampleBooklet(lang: Source): Booklet {
   const slots = slotsOf(GOALS[0]).map((slot) => ({ ...slot, values: EXAMPLE_VALUES[lang][slot.page] ?? slot.values }))
   return { ...plain, ink: 'bleu', slots }
 }
 
-function describeField(field: Field, lang: Lang): string {
+function describeField(field: Field, lang: Source): string {
   const fr = lang === 'fr'
   if (field.kind === 'choice') {
     const options = field.options.map((o) => `${o.value} = ${o.label[lang]}`).join(', ')
@@ -49,7 +50,7 @@ function describeField(field: Field, lang: Lang): string {
   return `${field.key} (${[...size, preset].filter(Boolean).join(', ')})`
 }
 
-function describePages(lang: Lang): string {
+function describePages(lang: Source): string {
   const [label, separator] = lang === 'fr' ? ['Champs :', ' ; '] : ['Fields:', '; ']
   return (Object.keys(CATEGORIES) as Category[])
     .map((category) => {
@@ -65,13 +66,13 @@ function describePages(lang: Lang): string {
 const plain = { goal: null, ink: 'noir', marks: true, corners: false } as const
 
 /** Chaque objectif avec le début de lien équivalent, réglages des pages compris. */
-const describeGoals = (lang: Lang) =>
+const describeGoals = (lang: Source) =>
   GOALS.map((g) => `- ${g.id} — ${g.name[lang]}. ${g.summary[lang]} ${readableHash({ ...plain, slots: slotsOf(g) }, lang)}`).join('\n')
 
 const inkIds = Object.keys(INKS).join(', ')
 
 /** La partie commune à `llms.txt` et au prompt : format du lien, conseils, catalogue. */
-function manual(site: string, lang: Lang): string {
+function manual(site: string, lang: Source): string {
   const example = site + readableHash(exampleBooklet(lang), lang, EXAMPLE_WEEK)
   return lang === 'fr'
     ? `## Écrire le lien
@@ -125,7 +126,7 @@ ${example}
 ## Compose it well
 
 - Pick pages from what the person tells you, not to show off the whole catalog. Pages 2-3, 4-5 and 6-7 face each other.
-- Only use the ids and fields listed here. They are in French because they are stable identifiers; the printed pages follow the language of the reader's browser (French or English).
+- Only use the ids and fields listed here. They are in French because they are stable identifiers; the printed pages follow the language of the reader's browser (${LANGS.length} languages). Write your texts in the person's language.
 - Keep it short: beyond the length given, text is cut off in print, and extra lines in a list are not printed.
 - Do not invent anything. Leave out what you do not know: a missing field leaves room to write by hand, which is the point of the booklet.
 - Reply with one complete, clickable link, then one or two sentences about the pages you chose. Offer to adjust.
@@ -193,7 +194,7 @@ La semaine du livret : ${weekRange(week, lang)} (week=${weekId(week)}).
 Mon livret actuel, à reprendre comme base si ses pages conviennent à ma demande :
 ${current}
 
-${manual(site, lang)}`,
+${manual(site, 'fr')}`,
     en: `Prepare my pocket booklet with ${NAME} (${site}), a website that places 8 small pages on one A4 sheet to print and fold. You have nothing to install or open: you write a link, I open it and print.
 
 My request:
@@ -203,7 +204,8 @@ The week of the booklet: ${weekRange(week, lang)} (week=${weekId(week)}).
 My current booklet, to start from if its pages suit my request:
 ${current}
 
-${manual(site, lang)}`,
+${manual(site, 'en')}`,
   }
-  return text[lang]
+  if (isSource(lang)) return text[lang]
+  return `${text.en}${answerIn(lang)} Write the texts of the booklet in that language too.`
 }

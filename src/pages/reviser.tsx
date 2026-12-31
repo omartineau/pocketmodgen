@@ -30,8 +30,8 @@ export default definePage({
                 return (
                   <g key={days}>
                     <Checkbox x={x} y={y + 18.9} size={2.8} />
-                    <Label x={x + 3.8} y={y + 17.8} size={2.3}>
-                      {t({ fr: `J+${days}`, en: `+${days} d` })}
+                    <Label x={x + 3.8} y={y + 17.8} size={2.3} width={7.6}>
+                      {t({ fr: 'J+{n}', en: '+{n} d' }, { n: days })}
                     </Label>
                   </g>
                 )

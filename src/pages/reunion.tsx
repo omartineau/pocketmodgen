@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Checklist, Heading, Label, LEFT, RIGHT, Rule, Section } from '../kit'
+import { BOTTOM, Checklist, FillIn, Heading, Label, LEFT, RIGHT, Section, WIDTH } from '../kit'
 
 export default definePage({
   id: 'reunion',
@@ -12,17 +12,11 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{values.titre}</Heading>
-        <Label x={LEFT} y={21}>
-          {t({ fr: 'Date', en: 'Date' })}
-        </Label>
-        <Rule y={21.6} x1={LEFT + 7} x2={LEFT + 21} />
-        <Label x={LEFT + 23} y={21}>
-          {t({ fr: 'Avec', en: 'With' })}
-        </Label>
-        <Rule y={21.6} x1={LEFT + 30} x2={RIGHT} />
+        <FillIn label={t({ fr: 'Date', en: 'Date' })} x={LEFT} x2={LEFT + 22} y={21} />
+        <FillIn label={t({ fr: 'Avec', en: 'With' })} x={LEFT + 24} x2={RIGHT} y={21} />
         <Section y={27} label={t({ fr: 'Notes', en: 'Notes' })} lines={4} step={6.5} />
         <Section y={58.5} label={t({ fr: 'Décisions', en: 'Decisions' })} lines={2} step={6.5} />
-        <Label x={LEFT} y={77}>
+        <Label x={LEFT} y={77} width={WIDTH}>
           {t({ fr: 'Actions : qui, quoi, pour quand', en: 'Actions: who, what, by when' })}
         </Label>
         <Checklist from={84.4} to={BOTTOM} step={7.2} />

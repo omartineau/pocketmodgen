@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Heading, Label, LEFT, Rule } from '../kit'
+import { BOTTOM, Heading, Label, labelWidth, LEFT, Rule } from '../kit'
 import { dayName } from '../week'
 
 export default definePage({
@@ -10,17 +10,19 @@ export default definePage({
   order: 2,
   Page({ week, t, lang }) {
     const step = (BOTTOM - 16) / 7
+    const names = week.days.map((day) => dayName(day, lang))
+    const line = LEFT + Math.max(17, ...names.map((name) => labelWidth(name) + 2))
     return (
       <>
         <Heading week={week}>{t({ fr: 'Un bon moment par jour', en: 'One good moment a day' })}</Heading>
-        {week.days.map((day, i) => {
+        {names.map((name, i) => {
           const y = 16 + i * step
           return (
             <g key={i}>
               <Label x={LEFT} y={y + 5}>
-                {dayName(day, lang)}
+                {name}
               </Label>
-              <Rule y={y + 5.6} x1={LEFT + 17} />
+              <Rule y={y + 5.6} x1={line} />
               <Rule y={y + step} />
             </g>
           )

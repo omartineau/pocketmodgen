@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import posterUrl from '../assets/pocketmod.jpg'
 import videoUrl from '../assets/pocketmod.mp4'
-import { LANG_NAMES, otherLang, useLang, useT, type Lang } from '../i18n'
+import { useT, type Lang } from '../i18n'
 import { NAME } from '../site'
+import { LanguageMenu } from './LanguageMenu'
 import { Modal } from './Modal'
 
 const STORAGE_KEY = 'pocketmod-intro'
@@ -26,7 +27,6 @@ function markSeen() {
 
 export function Intro({ onClose, onLang }: { onClose: () => void; onLang: (lang: Lang) => void }) {
   const t = useT()
-  const other = otherLang(useLang())
   const video = useRef<HTMLVideoElement>(null)
 
   useLayoutEffect(() => {
@@ -66,18 +66,19 @@ export function Intro({ onClose, onLang }: { onClose: () => void; onLang: (lang:
         })}
       </p>
       <p>
-        {t({
-          fr: `${NAME} prépare la feuille : choisis un objectif, garde les pages qui te servent, imprime.`,
-          en: `${NAME} prepares the sheet: pick a goal, keep the pages you need, print.`,
-        })}
+        {t(
+          {
+            fr: '{name} prépare la feuille : choisis un objectif, garde les pages qui te servent, imprime.',
+            en: '{name} prepares the sheet: pick a goal, keep the pages you need, print.',
+          },
+          { name: NAME },
+        )}
       </p>
       <form method="dialog" class="modal-actions">
         <button class="primary" autofocus>
           {t({ fr: 'Composer mon livret', en: 'Build my booklet' })}
         </button>
-        <button type="button" class="quiet" lang={other} onClick={() => onLang(other)}>
-          {LANG_NAMES[other]}
-        </button>
+        <LanguageMenu onLang={onLang} />
       </form>
     </Modal>
   )

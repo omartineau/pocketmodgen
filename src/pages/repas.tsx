@@ -15,15 +15,15 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'Menus', en: 'Meals' })}</Heading>
-        <Label x={left + 1.5} y={19.8}>
+        <Label x={left + 1.5} y={19.8} width={middle - left - 3}>
           {t({ fr: 'Midi', en: 'Lunch' })}
         </Label>
-        <Label x={middle + 1.5} y={19.8}>
+        <Label x={middle + 1.5} y={19.8} width={RIGHT - middle - 1.5}>
           {t({ fr: 'Soir', en: 'Dinner' })}
         </Label>
         {week.days.map((day, i) => (
           <g key={i}>
-            <Label x={LEFT} y={21 + i * step + 5}>
+            <Label x={LEFT} y={21 + i * step + 5} width={8}>
               {dayShort(day, lang)}
             </Label>
             <Rule y={21 + (i + 1) * step} />

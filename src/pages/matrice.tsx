@@ -28,10 +28,10 @@ export default definePage({
           return (
             <g key={i}>
               <Box x={x} y={y} width={width} height={height} />
-              <Label x={x + 2} y={y + 4.4} size={2.9}>
+              <Label x={x + 2} y={y + 4.4} size={2.9} width={width - 4}>
                 {t(title)}
               </Label>
-              <Text x={x + 2} y={y + 7.8} size={2.1}>
+              <Text x={x + 2} y={y + 7.8} size={2.1} width={width - 4} fit>
                 {t(hint)}
               </Text>
               <Rules from={y + 14.6} to={y + height - 1.5} step={5.7} x1={x + 2} x2={x + width - 2} />

@@ -13,23 +13,23 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'Dépenses', en: 'Expenses' })}</Heading>
-        <Label x={LEFT} y={19.6}>
+        <Label x={LEFT} y={19.6} width={9.5}>
           {t({ fr: 'Jour', en: 'Day' })}
         </Label>
-        <Label x={LEFT + 12} y={19.6}>
+        <Label x={LEFT + 12} y={19.6} width={WIDTH - 28}>
           {t({ fr: 'Quoi', en: 'What' })}
         </Label>
-        <Label x={RIGHT} y={19.6} anchor="end">
+        <Label x={RIGHT} y={19.6} anchor="end" width={14}>
           {t({ fr: 'Montant', en: 'Amount' })}
         </Label>
         <Rules from={27.5} to={total - 2} step={6.7} />
         <Column x={LEFT + 10.5} y1={17} y2={total - 2} />
         <Column x={RIGHT - 15} y1={17} y2={total - 2} />
         <Box x={LEFT} y={total} width={WIDTH} height={8} filled />
-        <Text x={LEFT + 2} y={total + 5} size={2.7} width={30}>
+        <Text x={LEFT + 2} y={total + 5} size={2.7} width={31} fit>
           {`${t({ fr: 'Budget :', en: 'Budget:' })} ${values.budget}`}
         </Text>
-        <Label x={RIGHT - 28} y={total + 5} size={2.7}>
+        <Label x={RIGHT - 28} y={total + 5} size={2.7} width={12}>
           {t({ fr: 'Total :', en: 'Total:' })}
         </Label>
       </>

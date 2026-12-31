@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Circle, LEFT, Paragraph, Rule, Text, WIDTH } from '../kit'
+import { BOTTOM, Circle, Label, LEFT, Paragraph, Rule, Text, WIDTH } from '../kit'
 import { dayInitial, dayNumber, weekRange } from '../week'
 
 export default definePage({
@@ -16,15 +16,15 @@ export default definePage({
     const cell = WIDTH / 7
     return (
       <>
-        <Text x={LEFT} y={14} size={6} font="display">
+        <Text x={LEFT} y={14} size={6} font="display" width={WIDTH} fit>
           {t({ fr: 'Semaine', en: 'Week' })}
         </Text>
         <Text x={LEFT - 2} y={51} size={48} font="display">
           {week.number}
         </Text>
-        <Text x={LEFT} y={59.5} size={3.3} font="bold" width={WIDTH}>
+        <Label x={LEFT} y={59.5} size={3.3} width={WIDTH}>
           {weekRange(week, lang)}
-        </Text>
+        </Label>
         <Rule y={64} weight={0.55} tone="full" />
         {week.days.map((day, i) => {
           const x = LEFT + cell * (i + 0.5)
@@ -46,9 +46,9 @@ export default definePage({
           </Paragraph>
         ) : (
           <>
-            <Text x={LEFT} y={84} size={2.9} font="bold">
+            <Label x={LEFT} y={84} size={2.9} width={WIDTH}>
               {t({ fr: 'Cette semaine, je veux…', en: 'This week, I want to…' })}
-            </Text>
+            </Label>
             <Rule y={91} />
           </>
         )}

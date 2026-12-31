@@ -1,12 +1,14 @@
 import { render } from 'preact'
 import { App } from './ui/App'
-import { loadFonts } from './fonts'
+import { preferredLang } from './i18n'
+import { prepareLang } from './language'
 import './style.css'
 
-const start = () => render(<App />, document.getElementById('app')!)
+const lang = preferredLang()
+const start = () => render(<App initialLang={lang} />, document.getElementById('app')!)
 
 // Les pages mesurent leurs textes : il faut les polices avant le premier affichage.
-loadFonts().then(start, (error) => {
-  console.error('Polices non chargées, affichage avec celles du système.', error)
+prepareLang(lang).then(start, (error) => {
+  console.error('Langue ou polices non chargées, affichage avec ce qui est disponible.', error)
   start()
 })

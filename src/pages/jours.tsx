@@ -46,10 +46,10 @@ export default definePage({
           const y = top + i * height
           return (
             <g key={index}>
-              <Text x={LEFT} y={y + 6} size={5.2} font="display">
+              <Text x={LEFT} y={y + 6} size={5.2} font="display" width={RIGHT - LEFT - 16} fit>
                 {`${dayName(day, lang)} ${dayNumber(day)}`}
               </Text>
-              <Text x={RIGHT} y={y + 6} size={2.6} anchor="end">
+              <Text x={RIGHT} y={y + 6} size={2.6} anchor="end" width={15} fit>
                 {monthName(day, lang)}
               </Text>
               <Rule y={y + 8.2} weight={0.55} tone="full" />

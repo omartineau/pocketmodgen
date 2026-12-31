@@ -30,11 +30,14 @@ interface TextProps {
   tone?: Tone
   /** Largeur maximale : le texte est tronqué au-delà. */
   width?: number
+  /** Réduit d'abord la taille, pour les textes du site, plus longs dans certaines langues. */
+  fit?: boolean
   children: string | number
 }
 
-export function Text({ x, y, size = 2.9, font = 'text', anchor = 'start', tone = 'full', width, children }: TextProps) {
+export function Text({ x, y, size = 2.9, font = 'text', anchor = 'start', tone = 'full', width, fit, children }: TextProps) {
   const ink = useInk()
+  if (fit && width !== undefined) size = fitSize(String(children), size, font, width)
   const content = width === undefined ? String(children) : truncate(String(children), size, font, width)
   // Pas de `text-anchor` : svg2pdf arrondit les largeurs à l'unité, soit un décalage visible en millimètres.
   const shift = anchor === 'start' ? 0 : textWidth(content, size, font) * (anchor === 'end' ? 1 : 0.5)
@@ -45,20 +48,29 @@ export function Text({ x, y, size = 2.9, font = 'text', anchor = 'start', tone =
   )
 }
 
-/** Texte sur plusieurs lignes, coupé aux mots. */
+/** La plus grande taille qui tient dans la largeur, sans descendre sous une fraction de la taille voulue. */
+function fitSize(text: string, size: number, font: FontId, width: number, floor = 0.66): number {
+  // Un soupçon de marge : à largeur exacte, l'arrondi ferait tronquer le texte.
+  const fitting = (size * width * 0.99) / textWidth(text, size, font)
+  return Math.max(size * floor, Math.min(size, fitting))
+}
+
+/** Texte sur plusieurs lignes, coupé aux mots. Avec `fit`, il rétrécit pour que le mot le plus long tienne. */
 export function Paragraph({
   width,
   leading,
   maxLines,
+  fit,
   children,
   ...text
 }: Omit<TextProps, 'width' | 'children'> & { width: number; leading?: number; maxLines: number; children: string }) {
-  const { size = 2.9, font = 'text' } = text
-  const step = leading ?? size * 1.3
+  const { size: wanted = 2.9, font = 'text' } = text
+  const size = fit ? Math.min(...children.split(/\s+/).map((word) => fitSize(word, wanted, font, width, 0.5))) : wanted
+  const step = ((leading ?? wanted * 1.3) * size) / wanted
   return (
     <>
       {wrapText(children, size, font, width, maxLines).map((line, i) => (
-        <Text key={i} {...text} y={text.y + i * step}>
+        <Text key={i} {...text} size={size} y={text.y + i * step}>
           {line}
         </Text>
       ))}
@@ -70,11 +82,9 @@ export function Paragraph({
 export function Heading({ week, children }: { week?: Week; children: string }) {
   const lang = useLang()
   const available = WIDTH - (week ? 9 : 0)
-  // Un soupçon de marge : à largeur exacte, l'arrondi ferait tronquer le titre.
-  const size = Math.min(5.6, (5.6 * available * 0.99) / textWidth(children, 5.6, 'display'))
   return (
     <>
-      <Text x={LEFT} y={12.6} size={Math.max(size, 3.6)} font="display" width={available}>
+      <Text x={LEFT} y={12.6} size={5.6} font="display" width={available} fit>
         {children}
       </Text>
       {week && (
@@ -87,8 +97,24 @@ export function Heading({ week, children }: { week?: Week; children: string }) {
   )
 }
 
-export function Label(props: Omit<TextProps, 'font'>) {
-  return <Text size={2.8} font="bold" {...props} />
+export function Label(props: Omit<TextProps, 'font' | 'fit'>) {
+  return <Text size={2.8} font="bold" fit {...props} />
+}
+
+/** Largeur d'un `<Label>`, pour placer ce qui le suit. */
+export const labelWidth = (text: string, size = 2.8) => textWidth(text, size, 'bold')
+
+/** Une étiquette, puis une ligne à remplir jusqu'à `x2`. */
+export function FillIn({ label, x, x2, y, size = 2.8 }: { label: string; x: number; x2: number; y: number; size?: number }) {
+  const width = Math.min(labelWidth(label, size), (x2 - x) * 0.6)
+  return (
+    <>
+      <Label x={x} y={y} size={size} width={width * 1.02}>
+        {label}
+      </Label>
+      <Rule y={y + 0.5} x1={x + width + 1.2} x2={x2} />
+    </>
+  )
 }
 
 interface RuleProps {

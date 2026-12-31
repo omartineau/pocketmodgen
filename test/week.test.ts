@@ -41,7 +41,7 @@ test('écrit les dates et les jours en anglais', () => {
   expect(weekRange(weekOf(new Date(2026, 5, 3)), 'en')).toBe('1 – 7 June 2026')
   expect(week.days.map((d) => dayShort(d, 'en'))).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
   expect(weekTag(week, 'en')).toBe('W53')
-  expect(weekTag(shiftWeek(week, 1), 'fr', 2)).toBe('S01')
+  expect(weekTag(shiftWeek(week, 1), 'fr')).toBe('S1')
 })
 
 test('construit la grille des mois, même au changement d’année', () => {

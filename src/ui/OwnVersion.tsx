@@ -41,7 +41,7 @@ export function OwnVersion() {
       </CopyPrompt>
       <p class="credit">
         <span>
-          {t({ fr: 'Créé par', en: 'Created by' })} {AUTHORS.join(t({ fr: ' et ', en: ' and ' }))}
+          {t({ fr: 'Créé par {a} et {b}', en: 'Created by {a} and {b}' }, { a: AUTHORS[0], b: AUTHORS[1] })}
         </span>{' '}
         <a href={AUTHOR_URL} target="_blank" rel="noopener">
           {new URL(AUTHOR_URL).host}

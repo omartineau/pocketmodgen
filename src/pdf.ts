@@ -1,4 +1,4 @@
-import { FONTS } from './fonts'
+import { fontFiles, FONTS, type FontId } from './fonts'
 import { SHEET } from './imposition'
 
 async function toBase64(url: string): Promise<string> {
@@ -16,7 +16,8 @@ export async function buildPdf(sheet: SVGElement, title: string): Promise<Blob> 
   const [{ jsPDF }, { svg2pdf }] = await Promise.all([import('jspdf'), import('svg2pdf.js')])
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true })
   doc.setProperties({ title })
-  for (const { family, url } of Object.values(FONTS)) {
+  for (const [id, url] of Object.entries(fontFiles())) {
+    const { family } = FONTS[id as FontId]
     doc.addFileToVFS(`${family}.ttf`, await toBase64(url))
     doc.addFont(`${family}.ttf`, family, 'normal')
   }

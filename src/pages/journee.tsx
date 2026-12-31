@@ -30,7 +30,7 @@ export default definePage({
         {steps(22, BOTTOM, step).map((y, i) => (
           <g key={i}>
             <Text x={LEFT + 8} y={y - 0.8} size={2.6} font="bold" anchor="end">
-              {t({ fr: `${i + 7} h`, en: `${i + 7}:00` })}
+              {t({ fr: '{h} h', en: '{h}:00' }, { h: i + 7 })}
             </Text>
             <Rule y={y} x1={LEFT + 10} />
           </g>

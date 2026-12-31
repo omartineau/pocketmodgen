@@ -15,7 +15,7 @@ export default definePage({
         <Section y={44} label={t({ fr: 'Ce qui a coincé', en: 'What got stuck' })} lines={2} step={6.2} />
         <Section y={62} label={t({ fr: 'Ce que j’ai appris', en: 'What I learned' })} lines={1} />
         <Section y={74} label={t({ fr: 'La semaine prochaine, je change', en: 'Next week, I’ll change' })} lines={2} step={6.2} />
-        <Label x={LEFT} y={BOTTOM - 1.8}>
+        <Label x={LEFT} y={BOTTOM - 1.8} width={13}>
           {t({ fr: 'Ma note', en: 'My score' })}
         </Label>
         {Array.from({ length: 10 }, (_, i) => (

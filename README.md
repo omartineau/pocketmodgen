@@ -26,7 +26,7 @@ Want a softer booklet? Tick "Rounded corners": light dotted lines show where to 
 
 Next week, open the tool again: your booklet is still there and the dates are up to date.
 
-The interface and the pages come in French and English. The tool follows your browser's language; the button at the top right switches it, and your choice is remembered.
+The interface and the pages come in 28 languages: the 24 official languages of the European Union, Norwegian, Icelandic, Ukrainian and Brazilian Portuguese. The tool follows your browser's language; the menu at the top right switches it, and your choice is remembered.
 
 ## Fill it with your AI
 
@@ -102,13 +102,26 @@ export default definePage({
 })
 ```
 
-- Every text exists in French and English: the build fails if one is missing.
+- Every text exists in French and English: the build fails if one is missing. The other languages show the English until someone translates it.
 - The unit is the millimeter, the origin the top left corner of the page.
 - Stay within `LEFT`, `RIGHT`, `TOP` and `BOTTOM`: home printers leave a blank edge.
 - `chars` is the length that fits without being cut off. It is optional and tells AIs how much they can write.
 - Draw with the building blocks in `src/kit.tsx` and SVG attributes, without CSS classes. The same drawing is used on screen, in print and in the PDF.
 
 To suggest a new goal, add an entry to `src/goals.ts`.
+
+## Fix or add a language
+
+French and English are written in the code. Each other language is one file in `src/locales/`, where the English text is the key:
+
+```json
+"My week": "Meine Woche",
+"Week {n}": "Woche {n}"
+```
+
+These translations were written by an AI and have not been reviewed by native speakers. If something sounds off in your language, edit the file on GitHub and open a pull request: no other change is needed.
+
+To add a language, put its name in `src/i18n.ts`, its days, months and date format in `src/dates.ts`, and its texts in `src/locales/`. `node tools/translations.mjs` lists what is missing or no longer used. For an alphabet other than Latin, Greek or Cyrillic, the fonts need work too, see `tools/fonts/build.sh`.
 
 ## Development
 
@@ -125,6 +138,6 @@ Every push to `main` runs the tests, then publishes the site to GitHub Pages. Th
 
 ## License
 
-Code under the [MIT](LICENSE) license. The [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans) fonts are under the SIL Open Font License (texts in `src/fonts/`).
+Code under the [MIT](LICENSE) license. The [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), [Instrument Sans](https://github.com/Instrument/instrument-sans) and [Geologica](https://github.com/googlefonts/geologica) fonts are under the SIL Open Font License (texts in `src/fonts/`).
 
 The idea of a booklet folded from one sheet comes from [PocketMod](https://pocketmod.com). This project is not affiliated with it.

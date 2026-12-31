@@ -14,10 +14,10 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'À contacter', en: 'Get in touch' })}</Heading>
-        <Label x={LEFT + 5} y={19.8}>
+        <Label x={LEFT + 5} y={19.8} width={subject - LEFT - 7}>
           {t({ fr: 'Qui', en: 'Who' })}
         </Label>
-        <Label x={subject} y={19.8}>
+        <Label x={subject} y={19.8} width={RIGHT - subject}>
           {t({ fr: 'Au sujet de', en: 'About' })}
         </Label>
         {steps(28, BOTTOM, 7.1).map((y, i) => (
