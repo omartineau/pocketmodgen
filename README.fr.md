@@ -2,7 +2,7 @@
 
 **Pocketmod Generator.** Compose un livret de poche de 8 pages, imprime-le sur **une seule feuille A4**, plie-le et glisse-le dans ta poche. Un livret par semaine, avec les bonnes dates déjà dessus.
 
-**[Ouvrir l'outil](https://omartineau.github.io/pocketmodgen/)** · [Read this in English](README.md)
+**[Ouvrir l'outil](https://pocketgen.cigogne.net/)** · [Read this in English](README.md)
 
 ![L'outil : objectifs et catalogue à gauche, livret au centre, réglages de la page à droite](docs/apercu.png)
 
@@ -10,9 +10,9 @@
 
 Un mini-livret de 8 pages fait avec une seule feuille de papier : quelques plis, un coup de ciseaux, ni colle ni agrafe. Tu y notes ta semaine à la main, et il reste dans ta poche.
 
-[![Deux pages d'un pocketmod ouvert sur un tapis de découpe](docs/pocketmod.jpg)](https://omartineau.github.io/pocketmodgen/)
+[![Deux pages d'un pocketmod ouvert sur un tapis de découpe](docs/pocketmod.jpg)](https://pocketgen.cigogne.net/)
 
-Le [site](https://omartineau.github.io/pocketmodgen/) montre le pliage en 30 secondes de vidéo à la première visite ; le bouton « ? » la fait revenir.
+Le [site](https://pocketgen.cigogne.net/) montre le pliage en 30 secondes de vidéo à la première visite ; le bouton « ? » la fait revenir.
 
 ## Utilisation
 
@@ -35,14 +35,14 @@ Clique sur « Remplir avec mon IA », raconte ta semaine, copie le prompt et col
 Il n'y a ni serveur ni API derrière : le livret entier tient dans un lien que n'importe qui, ou n'importe quelle IA, peut écrire.
 
 ```
-https://omartineau.github.io/pocketmodgen/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Courir%20deux%20fois%7CAppeler%20Léa&week=2027-W01
+https://pocketgen.cigogne.net/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Courir%20deux%20fois%7CAppeler%20Léa&week=2027-W01
 ```
 
 - `pages` : huit identifiants de pages, de la couverture au dos.
 - `pN.champ` : le texte d'un champ de la page N. `%7C` sépare les lignes d'une liste.
 - `week`, `ink`, `corners=1` : réglages facultatifs.
 
-Deux fichiers, refaits à partir du catalogue à chaque publication du site, donnent aux IA toutes les règles et toutes les pages : [llms.txt](https://omartineau.github.io/pocketmodgen/llms.txt) et [catalog.json](https://omartineau.github.io/pocketmodgen/catalog.json).
+Deux fichiers, refaits à partir du catalogue à chaque publication du site, donnent aux IA toutes les règles et toutes les pages : [llms.txt](https://pocketgen.cigogne.net/llms.txt) et [catalog.json](https://pocketgen.cigogne.net/catalog.json).
 
 ## Tout reste dans ton navigateur
 
@@ -64,12 +64,12 @@ La page 1 est la couverture, la page 8 le dos. Le haut de chaque page part du pl
 
 ## Faire ta propre version
 
-Pas besoin de savoir coder. En bas du [site](https://omartineau.github.io/pocketmodgen/), dans « Faire ma propre version », dis ce que tu veux changer et copie le prompt. Colle-le dans ton IA (Claude Code, Codex, Cursor…) : elle fait un fork du projet, applique les changements et publie ton site.
+Pas besoin de savoir coder. En bas du [site](https://pocketgen.cigogne.net/), dans « Faire ma propre version », dis ce que tu veux changer et copie le prompt. Colle-le dans ton IA (Claude Code, Codex, Cursor…) : elle fait un fork du projet, applique les changements et publie ton site.
 
 À la main :
 
 1. [Fais un fork du projet](https://github.com/omartineau/pocketmodgen/fork).
-2. Mets le nom de ton site et l'adresse de ton fork dans `src/site.ts`.
+2. Dans `src/site.ts`, mets le nom de ton site, l'adresse de ton fork et l'adresse publique de ton site (`https://TON-COMPTE.github.io/pocketmodgen/`).
 3. Dans ton fork, active Actions (onglet Actions), puis GitHub Pages (Settings → Pages → Source : GitHub Actions).
 4. Chaque envoi sur `main` publie ton site.
 
@@ -134,7 +134,7 @@ npm test         # semaines, montage, livrets, liens, langues, guide et prompts 
 npm run build    # site statique dans dist/
 ```
 
-Chaque envoi sur `main` lance les tests puis publie le site sur GitHub Pages. La vidéo de démonstration est dessinée par du code, voir [tools/video](tools/video/README.md).
+Chaque envoi sur `main` lance les tests. Le site lui-même est construit et hébergé avec Coolify ; dans un fork, le même workflow le publie sur GitHub Pages dès que Pages est activé. La vidéo de démonstration est dessinée par du code, voir [tools/video](tools/video/README.md).
 
 ## Licence
 

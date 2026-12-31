@@ -2,7 +2,7 @@
 
 **Pocketmod Generator.** Build an 8-page pocket booklet, print it on **a single A4 sheet**, fold it and slip it into your pocket. One booklet a week, with the right dates already on it.
 
-**[Open the tool](https://omartineau.github.io/pocketmodgen/)** · [Lire en français](README.fr.md)
+**[Open the tool](https://pocketgen.cigogne.net/)** · [Lire en français](README.fr.md)
 
 ![The tool: goals and catalog on the left, booklet in the middle, page settings on the right](docs/preview.png)
 
@@ -10,9 +10,9 @@
 
 A tiny 8-page booklet made from one sheet of paper: a few folds, one cut, no glue, no staples. You plan your week in it by hand, and it stays in your pocket.
 
-[![Two pages of an open pocketmod on a cutting mat](docs/pocketmod.jpg)](https://omartineau.github.io/pocketmodgen/)
+[![Two pages of an open pocketmod on a cutting mat](docs/pocketmod.jpg)](https://pocketgen.cigogne.net/)
 
-The [site](https://omartineau.github.io/pocketmodgen/) shows a 30-second video of the folding on your first visit; the "?" button brings it back.
+The [site](https://pocketgen.cigogne.net/) shows a 30-second video of the folding on your first visit; the "?" button brings it back.
 
 ## How to use it
 
@@ -35,14 +35,14 @@ Click "Fill it with my AI", describe your week, copy the prompt and paste it int
 There is no server or API behind this: the whole booklet fits in a link that anyone, or any AI, can write.
 
 ```
-https://omartineau.github.io/pocketmodgen/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Go%20running%20twice%7CCall%20Leah&week=2027-W01
+https://pocketgen.cigogne.net/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Go%20running%20twice%7CCall%20Leah&week=2027-W01
 ```
 
 - `pages`: eight page ids, from the front cover to the back cover.
 - `pN.field`: the text of a field on page N. `%7C` separates the lines of a list.
 - `week`, `ink`, `corners=1`: optional settings.
 
-Two files, rebuilt from the catalog each time the site is published, give AIs the full rules and every page: [llms.txt](https://omartineau.github.io/pocketmodgen/llms.txt) and [catalog.json](https://omartineau.github.io/pocketmodgen/catalog.json).
+Two files, rebuilt from the catalog each time the site is published, give AIs the full rules and every page: [llms.txt](https://pocketgen.cigogne.net/llms.txt) and [catalog.json](https://pocketgen.cigogne.net/catalog.json).
 
 ## Everything stays in your browser
 
@@ -64,12 +64,12 @@ Page 1 is the front cover, page 8 the back cover. The top of every page starts a
 
 ## Make your own version
 
-You don't need to code. At the bottom of the [site](https://omartineau.github.io/pocketmodgen/), under "Make my own version", say what you want to change and copy the prompt. Paste it into your AI (Claude Code, Codex, Cursor…): it forks the project, makes the changes and publishes your site.
+You don't need to code. At the bottom of the [site](https://pocketgen.cigogne.net/), under "Make my own version", say what you want to change and copy the prompt. Paste it into your AI (Claude Code, Codex, Cursor…): it forks the project, makes the changes and publishes your site.
 
 By hand:
 
 1. [Fork the project](https://github.com/omartineau/pocketmodgen/fork).
-2. Put your site's name and the address of your fork in `src/site.ts`.
+2. In `src/site.ts`, put your site's name, the address of your fork and the public address of your site (`https://YOUR-ACCOUNT.github.io/pocketmodgen/`).
 3. In your fork, turn on Actions (Actions tab), then GitHub Pages (Settings → Pages → Source: GitHub Actions).
 4. Every push to `main` publishes your site.
 
@@ -134,7 +134,7 @@ npm test         # weeks, layout, booklets, links, languages, AI guide and promp
 npm run build    # static site in dist/
 ```
 
-Every push to `main` runs the tests, then publishes the site to GitHub Pages. The demo video is drawn by code, see [tools/video](tools/video/README.md).
+Every push to `main` runs the tests. The site itself is built and hosted with Coolify; in a fork, the same workflow publishes it to GitHub Pages once Pages is turned on. The demo video is drawn by code, see [tools/video](tools/video/README.md).
 
 ## License
 
