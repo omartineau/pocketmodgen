@@ -21,13 +21,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
         with:
           path: dist
 
+  # Seulement si GitHub Pages est activé sur le dépôt : utile aux forks, le site d'origine est hébergé ailleurs.
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
     runs-on: ubuntu-latest
     permissions:
       pages: write

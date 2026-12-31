@@ -20,7 +20,7 @@ const { chromium } = require('playwright')
 const ffmpeg = require('ffmpeg-static')
 const FPS = 30
 const WORKERS = Number(process.env.WORKERS ?? 6)
-const SITE = process.env.SITE ?? 'https://omartineau.github.io/pocketmodgen/'
+const SITE = process.env.SITE ?? 'https://pocketgen.cigogne.net/'
 
 const work = mkdtempSync(join(tmpdir(), 'pocketmod-video-'))
 const out = process.env.OUT ?? join(ROOT, 'src/assets')
