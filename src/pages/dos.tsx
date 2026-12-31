@@ -8,8 +8,8 @@ export default definePage({
   summary: { fr: 'Ce qui passe à la semaine suivante, et à qui rendre le livret.', en: 'What moves to next week, and who to return the booklet to.' },
   order: 3,
   fields: [
-    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
-    { key: 'contact', label: { fr: 'Téléphone ou e-mail', en: 'Phone or email' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', chars: 35, placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
+    { key: 'contact', label: { fr: 'Téléphone ou e-mail', en: 'Phone or email' }, kind: 'text', chars: 35, placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
   Page({ week, values, t }) {
     const y = 78

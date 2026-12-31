@@ -9,7 +9,7 @@ export default definePage({
   category: 'notes',
   summary: { fr: 'Quatre notions à retenir, à relire après 1, 3 et 7 jours.', en: 'Four ideas to remember, reviewed after 1, 3 and 7 days.' },
   order: 5,
-  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'À retenir', en: 'To remember' } }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'À retenir', en: 'To remember' } }],
   Page({ week, values, t }) {
     const top = 16
     const height = (BOTTOM - top) / 4

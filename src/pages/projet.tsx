@@ -8,8 +8,8 @@ export default definePage({
   summary: { fr: 'Résultat attendu, prochaines actions datées, ce que tu attends des autres.', en: 'Expected result, dated next actions, and what you are waiting for.' },
   order: 4,
   fields: [
-    { key: 'titre', label: { fr: 'Nom du projet', en: 'Project name' }, kind: 'text', default: { fr: 'Projet', en: 'Project' } },
-    { key: 'actions', label: { fr: 'Prochaines actions (une par ligne)', en: 'Next actions (one per line)' }, kind: 'list', max: 6, placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'titre', label: { fr: 'Nom du projet', en: 'Project name' }, kind: 'text', chars: 24, default: { fr: 'Projet', en: 'Project' } },
+    { key: 'actions', label: { fr: 'Prochaines actions (une par ligne)', en: 'Next actions (one per line)' }, kind: 'list', chars: 27, max: 6, placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
   Page({ week, values, t }) {
     const due = RIGHT - 13

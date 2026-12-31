@@ -14,6 +14,7 @@ interface Props {
   onSwap: (from: number, to: number) => void
   onDropPage: (page: string, index: number) => void
   onMarks: (marks: boolean) => void
+  onCorners: (corners: boolean) => void
 }
 
 /** Le livret ouvert à plat : l'extérieur d'abord, puis les trois doubles pages intérieures. */
@@ -44,17 +45,23 @@ export function Board(props: Props) {
             {t({ fr: 'Feuille A4', en: 'A4 sheet' })}
           </button>
         </div>
-        <label class="marks">
-          <input type="checkbox" checked={booklet.marks} onChange={(e) => props.onMarks(e.currentTarget.checked)} />
-          {t({ fr: 'Repères de pli et de coupe', en: 'Fold and cut marks' })}
-        </label>
+        <div class="marks">
+          <label>
+            <input type="checkbox" checked={booklet.marks} onChange={(e) => props.onMarks(e.currentTarget.checked)} />
+            {t({ fr: 'Repères de pli et de coupe', en: 'Fold and cut marks' })}
+          </label>
+          <label>
+            <input type="checkbox" checked={booklet.corners} onChange={(e) => props.onCorners(e.currentTarget.checked)} />
+            {t({ fr: 'Coins arrondis', en: 'Rounded corners' })}
+          </label>
+        </div>
       </div>
       {view === 'sheet' ? (
         <div class="paper">
-          <Sheet slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} />
+          <Sheet slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} corners={booklet.corners} />
         </div>
       ) : (
-        <div class="spreads">
+        <div class={`spreads${booklet.corners ? ' rounded' : ''}`}>
           {SPREADS.map((pages) => (
             <div class="spread" key={pages[0]}>
               {pages.map((index) => (

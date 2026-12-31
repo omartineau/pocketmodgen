@@ -8,7 +8,7 @@ export default definePage({
   category: 'notes',
   summary: { fr: 'Une trame de points à 5 mm, pour écrire, dessiner ou tracer.', en: 'A 5 mm dot grid for writing, drawing or sketching.' },
   order: 2,
-  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', placeholder: { fr: 'Sans titre', en: 'No title' } }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, placeholder: { fr: 'Sans titre', en: 'No title' } }],
   Page({ week, values }) {
     const ink = useInk()
     return (

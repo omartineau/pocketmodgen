@@ -471,11 +471,17 @@ button:disabled {
 
 .marks {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
   padding: 4px 10px;
   border-radius: 8px;
   background: var(--mat-deep);
+}
+
+.marks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
 }
 
@@ -514,6 +520,15 @@ button:disabled {
   box-shadow:
     inset -1px 0 #d3dcd8,
     0 2px 5px rgb(4 30 23 / 0.35);
+}
+
+/* Coins de 8 mm sur une page de 74,25 × 105 mm, du côté opposé au pli. */
+.rounded .board-page:first-child .page-preview {
+  border-radius: 10.77% 0 0 10.77% / 7.62% 0 0 7.62%;
+}
+
+.rounded .board-page:last-child .page-preview {
+  border-radius: 0 10.77% 10.77% 0 / 0 7.62% 7.62% 0;
 }
 
 .board-page:focus-visible {
@@ -581,6 +596,11 @@ button:disabled {
   gap: 16px;
 }
 
+/* Deux rangées de trois. */
+.folding ol.six {
+  grid-template-columns: repeat(auto-fit, minmax(max(126px, 30%), 1fr));
+}
+
 .folding p {
   margin-top: 8px;
   font-size: 0.93rem;
@@ -644,9 +664,16 @@ button:disabled {
   max-width: 68ch;
 }
 
-.own-version-links {
+.copy-prompt {
+  display: grid;
+  gap: 14px;
+}
+
+.copy-actions,
+.modal-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
@@ -678,7 +705,7 @@ button:disabled {
   outline-color: #8fc3ff;
 }
 
-.own-version .wish {
+.wish {
   display: grid;
   gap: 5px;
   max-width: 68ch;
@@ -699,11 +726,13 @@ button:disabled {
   color: #5f6e67;
 }
 
-.own-version summary {
+.copy-prompt summary {
   cursor: pointer;
 }
 
-.own-version pre {
+.copy-prompt pre {
+  max-height: 60vh;
+  overflow: auto;
   margin: 10px 0 0;
   padding: 14px 16px;
   border-radius: var(--radius);
@@ -731,9 +760,9 @@ button:disabled {
   outline-color: #8fc3ff;
 }
 
-/* ---------- Présentation ---------- */
+/* ---------- Fenêtres ---------- */
 
-.intro {
+.modal {
   width: min(720px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   padding: 0;
@@ -744,28 +773,28 @@ button:disabled {
   box-shadow: 0 18px 60px rgb(4 30 23 / 0.45);
 }
 
-.intro::backdrop {
+.modal::backdrop {
   background: rgb(9 38 31 / 0.72);
 }
 
-.intro-body {
+.modal-body {
   display: grid;
   gap: 14px;
   padding: 18px 22px 22px;
 }
 
-.intro-head {
+.modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.intro-head h2 {
+.modal-head h2 {
   font-size: 1.6rem;
 }
 
-.intro video {
+.modal video {
   display: block;
   width: 100%;
   height: auto;
@@ -773,12 +802,27 @@ button:disabled {
   background: var(--mat);
 }
 
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.modal-actions {
   margin-top: 4px;
+}
+
+.modal .wish {
+  max-width: none;
+}
+
+.modal .wish textarea,
+.modal pre {
+  border: 1px solid #a9b8b1;
+}
+
+.modal .wish > span {
+  font-family: PMBold, system-ui, sans-serif;
+  font-size: 0.93rem;
+}
+
+.modal pre {
+  max-height: 34vh;
+  background: var(--panel);
 }
 
 /* ---------- Réglages de la page ---------- */

@@ -9,9 +9,9 @@ export default definePage({
   summary: { fr: 'Un titre libre, pour un projet, un voyage ou un carnet.', en: 'Your own title, for a project, a trip or a notebook.' },
   order: 2,
   fields: [
-    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mon carnet', en: 'My notebook' } },
-    { key: 'sousTitre', label: { fr: 'Sous-titre', en: 'Subtitle' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
-    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 28, default: { fr: 'Mon carnet', en: 'My notebook' } },
+    { key: 'sousTitre', label: { fr: 'Sous-titre', en: 'Subtitle' }, kind: 'text', chars: 70, placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', chars: 36, placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
   Page({ week, values, t, lang }) {
     return (

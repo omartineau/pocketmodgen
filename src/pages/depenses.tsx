@@ -7,7 +7,7 @@ export default definePage({
   category: 'tracking',
   summary: { fr: 'Chaque dépense notée au fil de l’eau, avec le total de la semaine.', en: 'Each expense as it happens, with the total for the week.' },
   order: 6,
-  fields: [{ key: 'budget', label: { fr: 'Budget de la semaine', en: 'Budget for the week' }, kind: 'text', placeholder: { fr: 'Par exemple 150 €', en: 'For example €150' } }],
+  fields: [{ key: 'budget', label: { fr: 'Budget de la semaine', en: 'Budget for the week' }, kind: 'text', chars: 14, placeholder: { fr: 'Par exemple 150 €', en: 'For example €150' } }],
   Page({ week, values, t }) {
     const total = BOTTOM - 8
     return (

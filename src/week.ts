@@ -32,6 +32,25 @@ export function shiftWeek(week: Week, by: number): Week {
   return weekOfNoon(new Date(week.days[0].getTime() + by * 7 * DAY))
 }
 
+/** Semaine écrite « 2027-W01 », ou donnée par l'un de ses jours, « 2027-01-04 ». */
+export function parseWeek(text: string): Week | null {
+  const iso = /^(\d{4})-?[WS](\d{1,2})$/i.exec(text.trim())
+  if (iso) {
+    const [year, number] = [Number(iso[1]), Number(iso[2])]
+    // Le 4 janvier est toujours dans la semaine 1.
+    const week = shiftWeek(weekOfNoon(atNoon(year, 0, 4)), number - 1)
+    return week.year === year && week.number === number ? week : null
+  }
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text.trim())
+  if (!day) return null
+  const [year, month, date] = day.slice(1).map(Number)
+  const noon = atNoon(year, month - 1, date)
+  return noon.getUTCMonth() === month - 1 && noon.getUTCDate() === date ? weekOfNoon(noon) : null
+}
+
+/** « 2027-W01 », la forme relue par `parseWeek`. */
+export const weekId = (week: Week) => `${week.year}-W${String(week.number).padStart(2, '0')}`
+
 /** À partir du vendredi, on prépare plutôt la semaine suivante. */
 export function defaultWeek(today: Date): Week {
   const week = weekOf(today)

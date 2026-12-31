@@ -8,7 +8,7 @@ export default definePage({
   summary: { fr: 'Quatre séances : prévu, réalisé et ressenti.', en: 'Four sessions: the plan, the result and how it felt.' },
   order: 4,
   fields: [
-    { key: 'seances', label: { fr: 'Séances prévues (une par ligne)', en: 'Planned workouts (one per line)' }, kind: 'list', max: 4, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
+    { key: 'seances', label: { fr: 'Séances prévues (une par ligne)', en: 'Planned workouts (one per line)' }, kind: 'list', chars: 32, max: 4, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
   ],
   Page({ week, values, t }) {
     const planned = toList(values.seances)

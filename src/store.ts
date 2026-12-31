@@ -1,8 +1,8 @@
 import { useCallback, useLayoutEffect, useState } from 'preact/hooks'
-import { decodeBooklet, defaultBooklet, encodeBooklet, parseBooklet, type Booklet } from './booklet'
+import { defaultBooklet, encodeBooklet, parseBooklet, type Booklet } from './booklet'
+import { parseLink, type OpenedLink } from './link'
 
 const STORAGE_KEY = 'pocketmod'
-const HASH_PREFIX = '#livret='
 const MAX_HISTORY = 50
 
 function readStorage(): Booklet | null {
@@ -20,21 +20,21 @@ interface State {
   lastTag: string | null
 }
 
-function initialState(): State & { fromLink: boolean } {
-  const stored = readStorage()
-  const { hash } = window.location
-  const shared = hash.startsWith(HASH_PREFIX) ? decodeBooklet(hash.slice(HASH_PREFIX.length)) : null
-  if (shared) {
-    // On retire l'ancre pour qu'un rechargement n'écrase pas les modifications suivantes.
-    history.replaceState(null, '', window.location.pathname + window.location.search)
-    return { booklet: shared, past: stored ? [stored] : [], lastTag: null, fromLink: true }
-  }
-  return { booklet: stored ?? defaultBooklet(), past: [], lastTag: null, fromLink: false }
+/** Lit le livret porté par l'adresse, puis retire l'ancre pour qu'un rechargement n'écrase pas les modifications suivantes. */
+export function takeLink(): OpenedLink | null {
+  const link = parseLink(window.location.hash)
+  if (link) history.replaceState(null, '', window.location.pathname + window.location.search)
+  return link
 }
 
-export function useBooklet() {
-  const [initial] = useState(initialState)
-  const [state, setState] = useState<State>(initial)
+function initialState(opened: Booklet | undefined): State {
+  const stored = readStorage()
+  if (opened) return { booklet: opened, past: stored ? [stored] : [], lastTag: null }
+  return { booklet: stored ?? defaultBooklet(), past: [], lastTag: null }
+}
+
+export function useBooklet(opened?: Booklet) {
+  const [state, setState] = useState<State>(() => initialState(opened))
 
   // Avant l'affichage : fermer l'onglet juste après un changement ne le perd pas.
   useLayoutEffect(() => {
@@ -60,8 +60,10 @@ export function useBooklet() {
     setState((s) => (s.past.length ? { booklet: s.past[s.past.length - 1], past: s.past.slice(0, -1), lastTag: null } : s))
   }, [])
 
-  return { booklet: state.booklet, change, undo, canUndo: state.past.length > 0, fromLink: initial.fromLink }
+  return { booklet: state.booklet, change, undo, canUndo: state.past.length > 0 }
 }
 
-export const shareUrl = (booklet: Booklet) =>
-  `${window.location.origin}${window.location.pathname}${HASH_PREFIX}${encodeBooklet(booklet)}`
+/** Adresse du site ouvert, sans ancre. */
+export const siteUrl = () => window.location.origin + window.location.pathname
+
+export const shareUrl = (booklet: Booklet) => `${siteUrl()}#livret=${encodeBooklet(booklet)}`

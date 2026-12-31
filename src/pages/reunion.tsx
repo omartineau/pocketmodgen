@@ -7,7 +7,7 @@ export default definePage({
   category: 'notes',
   summary: { fr: 'Participants, notes, décisions et actions à suivre.', en: 'People, notes, decisions and follow-up actions.' },
   order: 4,
-  fields: [{ key: 'titre', label: { fr: 'Sujet', en: 'Subject' }, kind: 'text', default: { fr: 'Réunion', en: 'Meeting' } }],
+  fields: [{ key: 'titre', label: { fr: 'Sujet', en: 'Subject' }, kind: 'text', chars: 24, default: { fr: 'Réunion', en: 'Meeting' } }],
   Page({ week, values, t }) {
     return (
       <>

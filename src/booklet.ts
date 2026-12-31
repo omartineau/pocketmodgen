@@ -15,17 +15,21 @@ export interface Booklet {
   ink: InkId
   /** Repères de pli et trait de coupe sur la feuille imprimée. */
   marks: boolean
+  /** Coins extérieurs à arrondir, avec un tracé de découpe en pointillés. */
+  corners: boolean
   /** Huit emplacements ; l'indice 0 est la couverture. */
   slots: Slot[]
 }
 
 export const SLOT_COUNT = 8
+/** Des lignes, à la place d'une page inconnue ou manquante. */
+export const fallbackSlot = (): Slot => ({ page: 'notes-lignes', values: {} })
 const MAX_TEXT = 2000
 
 export const slotsOf = (goal: Goal): Slot[] =>
   goal.pages.map((p) => (typeof p === 'string' ? { page: p, values: {} } : { page: p[0], values: { ...p[1] } }))
 
-export const defaultBooklet = (): Booklet => ({ goal: GOALS[0].id, ink: 'noir', marks: true, slots: slotsOf(GOALS[0]) })
+export const defaultBooklet = (): Booklet => ({ goal: GOALS[0].id, ink: 'noir', marks: true, corners: false, slots: slotsOf(GOALS[0]) })
 
 export function replaceSlot(booklet: Booklet, index: number, slot: Slot): Booklet {
   return { ...booklet, slots: booklet.slots.map((s, i) => (i === index ? slot : s)) }
@@ -51,15 +55,18 @@ export function parseBooklet(data: unknown): Booklet | null {
     const page = findPage(raw.page)
     // Page retirée du catalogue ou inconnue : on garde l'emplacement avec des lignes.
     if (!page) {
-      slots.push({ page: 'notes-lignes', values: {} })
+      slots.push(fallbackSlot())
       continue
     }
     const given = isRecord(raw.values) ? raw.values : {}
     const values: Values = {}
-    for (const { key } of page.fields ?? []) {
+    for (const field of page.fields ?? []) {
+      const { key } = field
       if (!Object.hasOwn(given, key)) continue
       const value = given[key]
-      if (typeof value === 'string') values[key] = clip(value)
+      if (field.kind === 'choice') {
+        if (field.options.some((o) => o.value === value)) values[key] = value as string
+      } else if (typeof value === 'string') values[key] = clip(value)
       else if (isLocalized(value)) values[key] = { fr: clip(value.fr), en: clip(value.en) }
     }
     slots.push({ page: page.id, values })
@@ -68,6 +75,7 @@ export function parseBooklet(data: unknown): Booklet | null {
     goal: typeof data.goal === 'string' && findGoal(data.goal) ? data.goal : null,
     ink: typeof data.ink === 'string' && Object.hasOwn(INKS, data.ink) ? (data.ink as InkId) : 'noir',
     marks: data.marks !== false,
+    corners: data.corners === true,
     slots,
   }
 }
