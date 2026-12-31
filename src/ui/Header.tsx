@@ -1,5 +1,6 @@
-import { LANG_NAMES, useLang, useT, type Lang } from '../i18n'
+import { LANG_NAMES, otherLang, useLang, useT, type Lang } from '../i18n'
 import { INKS, type InkId } from '../ink'
+import { NAME, TAGLINE } from '../site'
 import { weekRange, type Week } from '../week'
 
 interface Props {
@@ -15,15 +16,30 @@ interface Props {
   busy: boolean
   onPrint: () => void
   onLang: (lang: Lang) => void
+  onIntro: () => void
 }
 
 export function Header(p: Props) {
   const t = useT()
   const lang = useLang()
-  const other: Lang = lang === 'fr' ? 'en' : 'fr'
+  const other = otherLang(lang)
   return (
     <header class="header">
-      <h1 class="brand">Pocketmod</h1>
+      <div class="brand">
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} />
+        <h1>
+          {NAME} <small>{TAGLINE}</small>
+        </h1>
+        <button
+          type="button"
+          class="help"
+          title={t({ fr: 'C’est quoi, un pocketmod ?', en: 'What is a pocketmod?' })}
+          aria-label={t({ fr: 'C’est quoi, un pocketmod ?', en: 'What is a pocketmod?' })}
+          onClick={p.onIntro}
+        >
+          ?
+        </button>
+      </div>
 
       <div class="week" role="group" aria-label={t({ fr: 'Semaine du livret', en: 'Week of the booklet' })}>
         <button type="button" class="icon" aria-label={t({ fr: 'Semaine précédente', en: 'Previous week' })} onClick={() => p.onWeek(-1)}>

@@ -1,22 +1,23 @@
 import { useLayoutEffect, useState } from 'preact/hooks'
 import { replaceSlot, slotsOf, swapSlots, type Booklet, type Slot } from '../booklet'
+import { copyText } from '../clipboard'
 import type { Goal } from '../goals'
 import { LangContext, useLangSetting, type Localized } from '../i18n'
 import type { InkId } from '../ink'
 import { buildPdf, download } from '../pdf'
 import { Sheet } from '../Sheet'
+import { NAME, TAGLINE } from '../site'
 import { shareUrl, useBooklet } from '../store'
 import { defaultWeek, shiftWeek, weekTag } from '../week'
 import { Board } from './Board'
 import { Editor } from './Editor'
 import { FoldingSteps } from './FoldingSteps'
 import { Header } from './Header'
+import { Intro, introSeen } from './Intro'
 import { Library } from './Library'
 import { OwnVersion } from './OwnVersion'
 
 const PRINT_SHEET_ID = 'print-sheet'
-
-const TITLE = { fr: 'Pocketmod de la semaine', en: 'Pocketmod of the week' }
 
 const MESSAGES = {
   fromLink: {
@@ -40,10 +41,11 @@ export function App() {
   const [selected, setSelected] = useState(1)
   const [message, setMessage] = useState<keyof typeof MESSAGES | null>(fromLink ? 'fromLink' : null)
   const [busy, setBusy] = useState(false)
+  const [introOpen, setIntroOpen] = useState(() => !introSeen())
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang
-    document.title = TITLE[lang]
+    document.title = `${NAME} · ${TAGLINE}`
   }, [lang])
 
   const set = (patch: Partial<Booklet>) => change((b) => ({ ...b, ...patch }))
@@ -76,13 +78,8 @@ export function App() {
 
   async function share() {
     const url = shareUrl(booklet)
-    try {
-      await navigator.clipboard.writeText(url)
-      setMessage('linkCopied')
-    } catch {
-      // Presse-papiers indisponible, par exemple hors HTTPS.
-      window.prompt(lang === 'fr' ? 'Copie ce lien :' : 'Copy this link:', url)
-    }
+    if (await copyText(url)) setMessage('linkCopied')
+    else window.prompt(lang === 'fr' ? 'Copie ce lien :' : 'Copy this link:', url)
   }
 
   return (
@@ -103,6 +100,7 @@ export function App() {
           busy={busy}
           onPrint={() => window.print()}
           onLang={setLang}
+          onIntro={() => setIntroOpen(true)}
         />
         <p class="message" role="status" hidden={!message}>
           {message && MESSAGES[message][lang]}
@@ -135,6 +133,7 @@ export function App() {
             onMove={(by) => swap(selected, selected + by)}
           />
         </main>
+        {introOpen && <Intro onClose={() => setIntroOpen(false)} onLang={setLang} />}
       </div>
       <div class="print-only" aria-hidden="true">
         <Sheet id={PRINT_SHEET_ID} slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} />

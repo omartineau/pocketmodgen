@@ -2,12 +2,13 @@
  * Place de chaque page sur la feuille A4 en paysage, face imprimée visible.
  *
  *        ┌─────┬─────┬─────┬─────┐
- *        │  8  │  1  │  2  │  3  │   à l'endroit
- *        ├─────┼─────┴─────┼─────┤   ← la coupe suit le trait plein du milieu
  *        │  7  │  6  │  5  │  4  │   tête en bas
+ *        ├─────┼─────┴─────┼─────┤   ← la coupe suit le trait plein du milieu
+ *        │  8  │  1  │  2  │  3  │   à l'endroit
  *        └─────┴─────┴─────┴─────┘
  *
- * Le haut de chaque page touche le bord extérieur de la feuille, le bas touche le pli central.
+ * Le haut de chaque page touche le pli central, le bas touche le bord extérieur de la feuille.
+ * Une fois plié, le livret est donc fermé en haut et s'ouvre vers le bas.
  */
 
 export const SHEET = { width: 297, height: 210 }
@@ -21,12 +22,12 @@ export interface Placement {
   upsideDown: boolean
 }
 
-const TOP = [8, 1, 2, 3]
-const BOTTOM = [7, 6, 5, 4]
+const TOP = [7, 6, 5, 4]
+const BOTTOM = [8, 1, 2, 3]
 
 export const PLACEMENTS: Placement[] = [
-  ...TOP.map((page, column) => ({ page, column, row: 0, upsideDown: false })),
-  ...BOTTOM.map((page, column) => ({ page, column, row: 1, upsideDown: true })),
+  ...TOP.map((page, column) => ({ page, column, row: 0, upsideDown: true })),
+  ...BOTTOM.map((page, column) => ({ page, column, row: 1, upsideDown: false })),
 ]
 
 /** Transformation SVG qui amène une page (origine en haut à gauche) à sa place sur la feuille. */

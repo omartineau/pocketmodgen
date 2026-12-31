@@ -10,6 +10,8 @@ export type Translate = (text: Localized) => string
 
 export const LANG_NAMES: Record<Lang, string> = { fr: 'Français', en: 'English' }
 
+export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr')
+
 export const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang)
 
 /** Première langue connue dans l'ordre de préférence du navigateur, l'anglais sinon. */

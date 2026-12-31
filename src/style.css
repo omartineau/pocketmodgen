@@ -159,7 +159,40 @@ button:disabled {
 }
 
 .brand {
-  font-size: 1.55rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  display: block;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  font-family: PMText, system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.help {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: PMBold, system-ui, sans-serif;
+}
+
+.help:hover {
+  border-color: var(--text);
 }
 
 .week {
@@ -624,8 +657,11 @@ button:disabled {
   padding: 0 14px;
   border: 1px solid rgb(220 239 232 / 0.5);
   border-radius: var(--radius);
+  background: none;
   color: inherit;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .on-mat:hover {
@@ -640,6 +676,93 @@ button:disabled {
 
 .on-mat:focus-visible {
   outline-color: #8fc3ff;
+}
+
+.own-version .wish {
+  display: grid;
+  gap: 5px;
+  max-width: 68ch;
+}
+
+.wish textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.wish ::placeholder {
+  color: #5f6e67;
+}
+
+.own-version summary {
+  cursor: pointer;
+}
+
+.own-version pre {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.93rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Présentation ---------- */
+
+.intro {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--paper);
+  box-shadow: 0 18px 60px rgb(4 30 23 / 0.45);
+}
+
+.intro::backdrop {
+  background: rgb(9 38 31 / 0.72);
+}
+
+.intro-body {
+  display: grid;
+  gap: 14px;
+  padding: 18px 22px 22px;
+}
+
+.intro-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.intro-head h2 {
+  font-size: 1.6rem;
+}
+
+.intro video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--mat);
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 /* ---------- Réglages de la page ---------- */
@@ -758,7 +881,11 @@ button:disabled {
 
   .brand {
     flex: 1;
-    padding-top: 12px;
+    padding-top: 10px;
+  }
+
+  .help {
+    margin-left: auto;
   }
 
   .pen {

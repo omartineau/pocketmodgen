@@ -4,11 +4,19 @@ import { PLACEMENTS, type Placement } from '../src/imposition'
 const at = (row: number) => PLACEMENTS.filter((p) => p.row === row).sort((a, b) => a.column - b.column)
 const placement = (page: number) => PLACEMENTS.find((p) => p.page === page)!
 
-test('suit le montage de référence', () => {
-  expect(at(0).map((p) => p.page)).toEqual([8, 1, 2, 3])
-  expect(at(1).map((p) => p.page)).toEqual([7, 6, 5, 4])
-  expect(at(0).every((p) => !p.upsideDown)).toBe(true)
-  expect(at(1).every((p) => p.upsideDown)).toBe(true)
+test('le haut des pages part du pli central', () => {
+  expect(at(0).map((p) => p.page)).toEqual([7, 6, 5, 4])
+  expect(at(1).map((p) => p.page)).toEqual([8, 1, 2, 3])
+  expect(at(0).every((p) => p.upsideDown)).toBe(true)
+  expect(at(1).every((p) => !p.upsideDown)).toBe(true)
+})
+
+test('les pages encore attachées après la coupe se plient par le haut', () => {
+  for (const column of [0, 3]) {
+    const [above, below] = PLACEMENTS.filter((p) => p.column === column).sort((a, b) => a.row - b.row)
+    expect(Math.abs(above.page - below.page)).toBe(1)
+    expect([above.upsideDown, below.upsideDown]).toEqual([true, false])
+  }
 })
 
 test('les deux pages d’une double page se touchent, dans le bon sens', () => {

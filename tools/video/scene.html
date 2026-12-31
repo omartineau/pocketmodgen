@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Display; src: url(/fonts/BricolageGrotesque-ExtraBold.ttf); }
+  @font-face { font-family: Body; src: url(/fonts/InstrumentSans-Medium.ttf); }
+  body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #14594a; }
+  canvas { display: block; }
+  #caption, #end { position: absolute; left: 0; right: 0; text-align: center; color: #fff; }
+  #caption { bottom: 34px; font: 46px/1.15 Display; text-shadow: 0 2px 12px rgb(4 30 23 / 0.6); }
+</style>
+<div id="caption"></div>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js" } }</script>
+<script type="module" src="./scene.js"></script>

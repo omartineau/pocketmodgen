@@ -1,57 +1,72 @@
-# pocketmodgen
+# Pocket Gen
 
-Compose un livret de poche de 8 pages, imprime-le sur **une seule feuille A4**, plie-le et glisse-le dans ta poche. Un livret par semaine, avec les bonnes dates déjà dessus.
+**Pocketmod Generator.** Build an 8-page pocket booklet, print it on **a single A4 sheet**, fold it and slip it into your pocket. One booklet a week, with the right dates already on it.
 
-**[Ouvrir l'outil](https://omartineau.github.io/pocketmodgen/)** · [Read this in English](README.en.md)
+**[Open the tool](https://omartineau.github.io/pocketmodgen/)** · [Lire en français](README.fr.md)
 
-![L'outil : objectifs et catalogue à gauche, livret au centre, réglages de la page à droite](docs/apercu.png)
+![The tool: goals and catalog on the left, booklet in the middle, page settings on the right](docs/preview.png)
 
-## Utilisation
+## What is a pocketmod?
 
-1. Choisis ton objectif : il remplit le livret avec huit pages adaptées.
-2. Remplace les pages qui ne te vont pas depuis le catalogue, et déplace-les par glisser-déposer.
-3. Remplis ce que tu connais déjà (objectifs, habitudes, tâches) ou laisse vide pour écrire à la main.
-4. Imprime en A4 paysage, à 100 %, sur une seule face, ou télécharge le PDF.
-5. Plie et coupe en suivant les cinq étapes affichées sous le livret.
+A tiny 8-page booklet made from one sheet of paper: a few folds, one cut, no glue, no staples. You plan your week in it by hand, and it stays in your pocket.
 
-La semaine suivante, rouvre l'outil : ta composition est gardée et les dates sont à jour.
+[![Two pages of an open pocketmod on a cutting mat](docs/pocketmod.jpg)](https://omartineau.github.io/pocketmodgen/)
 
-L'interface et les pages existent en français et en anglais. L'outil suit la langue du navigateur ; le bouton en haut à droite permet d'en changer, et ce choix est retenu.
+The [site](https://omartineau.github.io/pocketmodgen/) shows a 30-second video of the folding on your first visit; the "?" button brings it back.
 
-## Tout reste dans ton navigateur
+## How to use it
 
-Il n'y a ni serveur, ni compte, ni mesure d'audience. Le livret est enregistré dans le stockage local du navigateur et le PDF est créé sur ta machine. « Copier le lien » met le livret entier, textes compris, dans l'ancre de l'adresse, que le navigateur n'envoie pas au serveur : toute personne qui reçoit le lien peut lire ces textes.
+1. Pick your goal: it fills the booklet with eight matching pages.
+2. Swap the pages you don't want for others from the catalog, and reorder them by drag and drop.
+3. Fill in what you already know (goals, habits, tasks) or leave it empty to write by hand.
+4. Print in A4 landscape, at 100%, on one side only, or download the PDF.
+5. Fold and cut by following the five steps shown under the booklet.
 
-## Le montage
+Next week, open the tool again: your booklet is still there and the dates are up to date.
 
-![La feuille A4 avec les huit pages en place](docs/feuille.png)
+The interface and the pages come in French and English. The tool follows your browser's language; the button at the top right switches it, and your choice is remembered.
+
+## Everything stays in your browser
+
+There is no server, no account and no analytics. The booklet is saved in your browser's local storage and the PDF is made on your machine. "Copy link" puts the whole booklet, including your text, in the address fragment, which browsers do not send to the server: anyone who receives the link can read that text.
+
+## The layout
+
+![The A4 sheet with all eight pages in place](docs/sheet.png)
 
 ```
 ┌─────┬─────┬─────┬─────┐
-│  8  │  1  │  2  │  3  │   à l'endroit
-├─────┼─ ─ ─┴─ ─ ─┼─────┤   ─ ─ : la coupe
-│  7  │  6  │  5  │  4  │   tête en bas
+│  7  │  6  │  5  │  4  │   upside down
+├─────┼─ ─ ─┴─ ─ ─┼─────┤   ─ ─ : the cut
+│  8  │  1  │  2  │  3  │   upright
 └─────┴─────┴─────┴─────┘
 ```
 
-La page 1 est la couverture, la page 8 le dos. Chaque page mesure 74,25 × 105 mm.
+Page 1 is the front cover, page 8 the back cover. The top of every page starts at the middle fold, so the finished booklet is closed at the top and opens at the bottom. Each page measures 74.25 × 105 mm.
 
-## Faire ta propre version
+## Make your own version
 
-Le code est sous licence MIT : [copie le projet](https://github.com/omartineau/pocketmodgen/fork), adapte-le et publie-le où tu veux. Dans ta copie, active GitHub Pages (Settings → Pages → Source : GitHub Actions) et ton site se met en ligne à chaque envoi sur `main`. Pense à changer l'adresse du repo dans `src/ui/OwnVersion.tsx`.
+You don't need to code. At the bottom of the [site](https://omartineau.github.io/pocketmodgen/), under "Make my own version", say what you want to change and copy the prompt. Paste it into your AI (Claude Code, Codex, Cursor…): it forks the project, makes the changes and publishes your site.
 
-Une page ou une correction peut servir à d'autres ? Ouvre une pull request.
+By hand:
 
-## Ajouter une page au catalogue
+1. [Fork the project](https://github.com/omartineau/pocketmodgen/fork).
+2. Put your site's name and the address of your fork in `src/site.ts`.
+3. In your fork, turn on Actions (Actions tab), then GitHub Pages (Settings → Pages → Source: GitHub Actions).
+4. Every push to `main` publishes your site.
 
-Une page est un fichier dans `src/pages/`. Il est détecté tout seul, sans liste à tenir à jour.
+The code is under the MIT license. Could a page or a fix help others? Open a pull request.
+
+## Add a page to the catalog
+
+A page is one file in `src/pages/`. It is picked up automatically, with no list to maintain.
 
 ```tsx
 import { definePage } from '../page'
 import { BOTTOM, Heading, Label, LEFT, Rules } from '../kit'
 
 export default definePage({
-  id: 'idees',              // stable : il figure dans les liens partagés
+  id: 'idees',              // stable: it is part of shared links
   name: { fr: 'Idées', en: 'Ideas' },
   category: 'notes',
   summary: { fr: 'Pour ne rien laisser filer.', en: 'So nothing slips away.' },
@@ -69,28 +84,28 @@ export default definePage({
 })
 ```
 
-- Chaque texte existe en français et en anglais : la compilation échoue s'il en manque un.
-- L'unité est le millimètre, l'origine le coin haut gauche de la page.
-- Reste entre `LEFT`, `RIGHT`, `TOP` et `BOTTOM` : les imprimantes domestiques laissent un bord blanc.
-- Dessine avec les briques de `src/kit.tsx` et des attributs SVG, sans classe CSS. Le même dessin sert à l'écran, à l'impression et au PDF.
+- Every text exists in French and English: the build fails if one is missing.
+- The unit is the millimeter, the origin the top left corner of the page.
+- Stay within `LEFT`, `RIGHT`, `TOP` and `BOTTOM`: home printers leave a blank edge.
+- Draw with the building blocks in `src/kit.tsx` and SVG attributes, without CSS classes. The same drawing is used on screen, in print and in the PDF.
 
-Pour proposer un nouvel objectif, ajoute une entrée dans `src/goals.ts`.
+To suggest a new goal, add an entry to `src/goals.ts`.
 
-## Développement
+## Development
 
-Node 22 ou plus récent.
+Node 22 or later.
 
 ```bash
 npm install
-npm run dev      # serveur local
-npm test         # semaines, montage, livrets, liens et langues
-npm run build    # site statique dans dist/
+npm run dev      # local server
+npm test         # weeks, layout, booklets, links, languages, prompt
+npm run build    # static site in dist/
 ```
 
-Chaque envoi sur `main` lance les tests puis publie le site sur GitHub Pages.
+Every push to `main` runs the tests, then publishes the site to GitHub Pages. The demo video is drawn by code, see [tools/video](tools/video/README.md).
 
-## Licence
+## License
 
-Code sous licence [MIT](LICENSE). Les polices [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) et [Instrument Sans](https://github.com/Instrument/instrument-sans) sont sous licence SIL Open Font License (textes dans `src/fonts/`).
+Code under the [MIT](LICENSE) license. The [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans) fonts are under the SIL Open Font License (texts in `src/fonts/`).
 
-Le principe du livret plié à partir d'une feuille vient du [PocketMod](https://pocketmod.com). Ce projet n'y est pas affilié.
+The idea of a booklet folded from one sheet comes from [PocketMod](https://pocketmod.com). This project is not affiliated with it.
