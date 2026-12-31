@@ -6,7 +6,20 @@ const Crease = ({ d }: { d: string }) => <path d={d} class="fold-crease" />
 const Cut = ({ d }: { d: string }) => <path d={d} class="fold-cut" />
 const Arrow = ({ d }: { d: string }) => <path d={d} class="fold-arrow" />
 
-const STEPS: { text: Localized; drawing: ComponentChildren }[] = [
+interface Step {
+  text: Localized
+  drawing: ComponentChildren
+}
+
+const Scissors = ({ x, y, angle = 0 }: { x: number; y: number; angle?: number }) => (
+  <g class="fold-scissors" transform={`translate(${x} ${y}) rotate(${angle})`}>
+    <circle cx={-8} cy={-4.5} r={3} />
+    <circle cx={-8} cy={4.5} r={3} />
+    <path d="M-5.4-3L5 3.4M-5.4 3L5-3.4" />
+  </g>
+)
+
+const STEPS: Step[] = [
   {
     text: {
       fr: 'Imprime sur une seule face, en A4 paysage, à 100 %. Plie la feuille en huit, marque les plis, puis rouvre-la.',
@@ -30,11 +43,7 @@ const STEPS: { text: Localized; drawing: ComponentChildren }[] = [
         <Crease d="M60 8V76M60 42H84" />
         <path d="M36 8V76" class="fold-edge" />
         <Cut d="M36 42H60" />
-        <g class="fold-scissors" transform="translate(29 42)">
-          <circle cx={-8} cy={-4.5} r={3} />
-          <circle cx={-8} cy={4.5} r={3} />
-          <path d="M-5.4-3L5 3.4M-5.4 3L5-3.4" />
-        </g>
+        <Scissors x={29} y={42} />
       </>
     ),
   },
@@ -83,13 +92,32 @@ const STEPS: { text: Localized; drawing: ComponentChildren }[] = [
   },
 ]
 
-export function FoldingSteps() {
+const CORNERS: Step = {
+  text: {
+    fr: 'Arrondis les deux coins extérieurs de chaque feuillet en suivant les pointillés. S’il en manque en bas, une pièce de 1 centime donne le même arrondi.',
+    en: 'Round the two outer corners of each leaf along the dotted line. If part of it is missing at the bottom, a 1-cent euro coin has the same curve.',
+  },
+  drawing: (
+    <>
+      <path d="M42 14H70A7 7 0 0 1 77 21V63A7 7 0 0 1 70 70H42Z" class="fold-paper" />
+      <path d="M42 14V70" class="fold-edge" />
+      <Cut d="M70 14A7 7 0 0 1 77 21M77 63A7 7 0 0 1 70 70" />
+      <text x={59.5} y={50} class="fold-number">
+        1
+      </text>
+      <Scissors x={91} y={17} angle={180} />
+    </>
+  ),
+}
+
+export function FoldingSteps({ corners }: { corners: boolean }) {
   const t = useT()
+  const steps = corners ? [...STEPS, CORNERS] : STEPS
   return (
     <section class="folding">
       <h2>{t({ fr: 'Du papier à la poche', en: 'From paper to pocket' })}</h2>
-      <ol>
-        {STEPS.map(({ text, drawing }, i) => (
+      <ol class={corners ? 'six' : undefined}>
+        {steps.map(({ text, drawing }, i) => (
           <li key={i}>
             <svg viewBox="0 0 120 84" aria-hidden="true">
               {drawing}

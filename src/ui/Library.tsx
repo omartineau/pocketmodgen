@@ -16,9 +16,10 @@ interface Props {
   selected: number
   onGoal: (goal: Goal) => void
   onPage: (page: string) => void
+  onAi: () => void
 }
 
-export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
+export function Library({ booklet, week, selected, onGoal, onPage, onAi }: Props) {
   const t = useT()
   const goal = findGoal(booklet.goal)
   const [filter, setFilter] = useState<Filter>(goal ? 'suggested' : 'all')
@@ -58,6 +59,9 @@ export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
           ))}
         </div>
         {goal && <p class="hint">{t(goal.summary)}</p>}
+        <button type="button" class="secondary" aria-haspopup="dialog" onClick={onAi}>
+          {t({ fr: 'Remplir avec mon IA', en: 'Fill it with my AI' })}
+        </button>
       </section>
 
       <section>

@@ -50,8 +50,9 @@ test('un lien abîmé ou inattendu ne casse rien', () => {
     ink: '__proto__',
     slots: Array(8).fill({ page: 'taches', values: { titre: { fr: 'Incomplet' }, elements: 'a', pirate: 'x' } }),
   })!
-  expect(parsed).toMatchObject({ goal: null, ink: 'noir', marks: true })
+  expect(parsed).toMatchObject({ goal: null, ink: 'noir', marks: true, corners: false })
   expect(parsed.slots[0].values).toEqual({ elements: 'a' })
+  expect(parseBooklet({ slots: Array(8).fill({ page: 'jours', values: { jours: 'hier' } }) })!.slots[0].values).toEqual({})
   expect(parseBooklet({ slots: Array(8).fill({ page: 'supprimee' }) })!.slots[0].page).toBe('notes-lignes')
 })
 

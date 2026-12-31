@@ -8,8 +8,8 @@ export default definePage({
   summary: { fr: 'Le résultat visé, sa raison, l’obstacle probable et la parade.', en: 'The result you want, why, the likely obstacle and your answer to it.' },
   order: 2,
   fields: [
-    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mon objectif', en: 'My goal' } },
-    { key: 'objectif', label: { fr: 'Objectif', en: 'Goal' }, kind: 'text', placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'Mon objectif', en: 'My goal' } },
+    { key: 'objectif', label: { fr: 'Objectif', en: 'Goal' }, kind: 'text', chars: 62, placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
   ],
   Page({ week, values, t }) {
     return (

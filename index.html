@@ -8,12 +8,19 @@
       name="description"
       content="Compose un livret de poche de 8 pages et imprime-le sur une seule feuille A4. Build an 8-page pocket booklet and print it on a single A4 sheet."
     />
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="Guide for AI assistants" />
     <link rel="icon" href="./favicon.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <h1>Pocket Gen</h1>
+      <p>Pocket Gen construit un livret de poche de 8 pages à imprimer sur une feuille A4. Active JavaScript pour l’ouvrir.</p>
+      <p>Pocket Gen builds an 8-page pocket booklet to print on one A4 sheet. Turn on JavaScript to open it.</p>
+      <p>AI assistants: you can prepare a filled booklet for someone by writing a link. Read <a href="./llms.txt">llms.txt</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

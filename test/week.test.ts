@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { dayNumber, dayShort, defaultWeek, monthGrid, shiftWeek, weekOf, weekRange, weekTag } from '../src/week'
+import { dayNumber, dayShort, defaultWeek, monthGrid, parseWeek, shiftWeek, weekId, weekOf, weekRange, weekTag } from '../src/week'
 
 test('numérote les semaines selon la norme ISO', () => {
   const cases: [Date, number, number][] = [
@@ -50,4 +50,12 @@ test('construit la grille des mois, même au changement d’année', () => {
   expect(january.flat().filter(Boolean)).toHaveLength(31)
   expect(january.flat().find(Boolean)!.getUTCFullYear()).toBe(2027)
   expect(monthGrid(2027, 1)).toHaveLength(4)
+})
+
+test('relit une semaine écrite par son numéro ou par l’un de ses jours', () => {
+  expect(parseWeek('2027-W01')!.days[0].toISOString().slice(0, 10)).toBe('2027-01-04')
+  expect(parseWeek('2027-s1')).toEqual(parseWeek('2027-01-10'))
+  expect(parseWeek('2026-W53')).toEqual(weekOf(new Date(2027, 0, 1)))
+  expect(weekId(parseWeek('2027-01-03')!)).toBe('2026-W53')
+  for (const wrong of ['', '2027', '2027-W53', '2027-W00', '2027-02-30', '2027-13-01', 'demain']) expect(parseWeek(wrong), wrong).toBeNull()
 })

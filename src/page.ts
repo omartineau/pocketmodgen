@@ -15,9 +15,10 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES
 
 export type Field =
-  | { key: string; label: Localized; kind: 'text'; default?: Localized; placeholder?: Localized }
+  /** `chars` : longueur qui tient sans être coupée, indiquée aux IA. Pour une liste, celle d'une ligne. */
+  | { key: string; label: Localized; kind: 'text'; default?: Localized; placeholder?: Localized; chars?: number }
   /** Une valeur par ligne. */
-  | { key: string; label: Localized; kind: 'list'; default?: Localized; placeholder?: Localized; max: number }
+  | { key: string; label: Localized; kind: 'list'; default?: Localized; placeholder?: Localized; chars?: number; max: number }
   /** `default` et `value` sont des identifiants, enregistrés tels quels. */
   | { key: string; label: Localized; kind: 'choice'; default: string; options: { value: string; label: Localized }[] }
 

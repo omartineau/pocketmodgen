@@ -1,14 +1,16 @@
-import { useLayoutEffect, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks'
 import { replaceSlot, slotsOf, swapSlots, type Booklet, type Slot } from '../booklet'
 import { copyText } from '../clipboard'
 import type { Goal } from '../goals'
 import { LangContext, useLangSetting, type Localized } from '../i18n'
 import type { InkId } from '../ink'
+import type { OpenedLink } from '../link'
 import { buildPdf, download } from '../pdf'
 import { Sheet } from '../Sheet'
 import { NAME, TAGLINE } from '../site'
-import { shareUrl, useBooklet } from '../store'
+import { shareUrl, takeLink, useBooklet } from '../store'
 import { defaultWeek, shiftWeek, weekTag } from '../week'
+import { AiDialog } from './AiDialog'
 import { Board } from './Board'
 import { Editor } from './Editor'
 import { FoldingSteps } from './FoldingSteps'
@@ -24,6 +26,10 @@ const MESSAGES = {
     fr: 'Livret ouvert depuis un lien. « Annuler » ramène celui que tu avais avant.',
     en: 'Booklet opened from a link. “Undo” brings back the one you had before.',
   },
+  fromPartialLink: {
+    fr: 'Livret ouvert depuis un lien, mais une partie n’a pas trouvé sa place : page inconnue, texte mal rangé ou liste trop longue. Relis les pages avant d’imprimer.',
+    en: 'Booklet opened from a link, but part of it did not fit: unknown page, misplaced text or a list that is too long. Check the pages before printing.',
+  },
   pdfFailed: {
     fr: 'Le PDF n’a pas pu être créé. Utilise « Imprimer », puis « Enregistrer au format PDF ».',
     en: 'The PDF could not be created. Use “Print”, then “Save as PDF”.',
@@ -34,19 +40,39 @@ const MESSAGES = {
   },
 } satisfies Record<string, Localized>
 
+type MessageId = keyof typeof MESSAGES
+const linkMessage = ({ partial }: OpenedLink): MessageId | null => (partial ? 'fromPartialLink' : 'fromLink')
+
 export function App() {
   const [lang, setLang] = useLangSetting()
-  const { booklet, change, undo, canUndo, fromLink } = useBooklet()
-  const [week, setWeek] = useState(() => defaultWeek(new Date()))
+  const [link] = useState(takeLink)
+  const { booklet, change, undo, canUndo } = useBooklet(link?.booklet)
+  const [week, setWeek] = useState(() => link?.week ?? defaultWeek(new Date()))
   const [selected, setSelected] = useState(1)
-  const [message, setMessage] = useState<keyof typeof MESSAGES | null>(fromLink ? 'fromLink' : null)
+  const [message, setMessage] = useState(link && linkMessage(link))
   const [busy, setBusy] = useState(false)
   const [introOpen, setIntroOpen] = useState(() => !introSeen())
+  const [aiOpen, setAiOpen] = useState(false)
+  const [wish, setWish] = useState('')
 
   useLayoutEffect(() => {
     document.documentElement.lang = lang
     document.title = `${NAME} · ${TAGLINE}`
   }, [lang])
+
+  // Un lien collé dans un onglet déjà ouvert ne recharge pas la page.
+  useEffect(() => {
+    const open = () => {
+      const opened = takeLink()
+      if (!opened) return
+      change(() => opened.booklet)
+      if (opened.week) setWeek(opened.week)
+      setMessage(linkMessage(opened))
+      setAiOpen(false)
+    }
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [change])
 
   const set = (patch: Partial<Booklet>) => change((b) => ({ ...b, ...patch }))
   const pickGoal = (goal: Goal) => set({ goal: goal.id, slots: slotsOf(goal) })
@@ -109,7 +135,7 @@ export function App() {
           </button>
         </p>
         <main class="layout">
-          <Library booklet={booklet} week={week} selected={selected} onGoal={pickGoal} onPage={(page) => putPage(page, selected)} />
+          <Library booklet={booklet} week={week} selected={selected} onGoal={pickGoal} onPage={(page) => putPage(page, selected)} onAi={() => setAiOpen(true)} />
           <div class="mat">
             <Board
               booklet={booklet}
@@ -119,8 +145,9 @@ export function App() {
               onSwap={swap}
               onDropPage={putPage}
               onMarks={(marks) => set({ marks })}
+              onCorners={(corners) => set({ corners })}
             />
-            <FoldingSteps />
+            <FoldingSteps corners={booklet.corners} />
             <OwnVersion />
           </div>
           <Editor
@@ -133,10 +160,11 @@ export function App() {
             onMove={(by) => swap(selected, selected + by)}
           />
         </main>
+        {aiOpen && <AiDialog booklet={booklet} week={week} wish={wish} onWish={setWish} onClose={() => setAiOpen(false)} />}
         {introOpen && <Intro onClose={() => setIntroOpen(false)} onLang={setLang} />}
       </div>
       <div class="print-only" aria-hidden="true">
-        <Sheet id={PRINT_SHEET_ID} slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} />
+        <Sheet id={PRINT_SHEET_ID} slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} corners={booklet.corners} />
       </div>
     </LangContext.Provider>
   )

@@ -8,8 +8,8 @@ export default definePage({
   summary: { fr: 'Douze lignes à cocher, avec le titre de ton choix.', en: 'Twelve lines to tick, under a title of your choice.' },
   order: 4,
   fields: [
-    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'À faire', en: 'To do' } },
-    { key: 'elements', label: { fr: 'Éléments (un par ligne)', en: 'Items (one per line)' }, kind: 'list', max: 12, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'À faire', en: 'To do' } },
+    { key: 'elements', label: { fr: 'Éléments (un par ligne)', en: 'Items (one per line)' }, kind: 'list', chars: 36, max: 12, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
   ],
   Page({ week, values }) {
     return (

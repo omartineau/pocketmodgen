@@ -7,7 +7,7 @@ export default definePage({
   category: 'daily',
   summary: { fr: 'Qui appeler, à qui écrire, qui relancer, et à quel sujet.', en: 'Who to call, write to or follow up with, and about what.' },
   order: 3,
-  fields: [{ key: 'personnes', label: { fr: 'Personnes (une par ligne)', en: 'People (one per line)' }, kind: 'list', max: 11, placeholder: { fr: 'Facultatif', en: 'Optional' } }],
+  fields: [{ key: 'personnes', label: { fr: 'Personnes (une par ligne)', en: 'People (one per line)' }, kind: 'list', chars: 14, max: 11, placeholder: { fr: 'Facultatif', en: 'Optional' } }],
   Page({ week, values, t }) {
     const people = toList(values.personnes)
     const subject = LEFT + 30

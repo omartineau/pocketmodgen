@@ -15,6 +15,7 @@ export default definePage({
       key: 'habitudes',
       label: { fr: 'Habitudes (une par ligne)', en: 'Habits (one per line)' },
       kind: 'list',
+      chars: 18,
       max: ROWS,
       placeholder: { fr: 'Bouger 30 min\nLire 10 pages\nAu lit avant 23 h', en: 'Move for 30 min\nRead 10 pages\nIn bed by 11' },
     },

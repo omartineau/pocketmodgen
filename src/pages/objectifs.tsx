@@ -8,8 +8,8 @@ export default definePage({
   summary: { fr: 'Trois résultats à atteindre, chacun avec son premier pas.', en: 'Three results to reach, each with a first step.' },
   order: 1,
   fields: [
-    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mes 3 objectifs', en: 'My 3 goals' } },
-    { key: 'objectifs', label: { fr: 'Objectifs (un par ligne)', en: 'Goals (one per line)' }, kind: 'list', max: 3, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'Mes 3 objectifs', en: 'My 3 goals' } },
+    { key: 'objectifs', label: { fr: 'Objectifs (un par ligne)', en: 'Goals (one per line)' }, kind: 'list', chars: 52, max: 3, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
   ],
   Page({ week, values, t }) {
     const goals = toList(values.objectifs)

@@ -20,15 +20,33 @@ The [site](https://omartineau.github.io/pocketmodgen/) shows a 30-second video o
 2. Swap the pages you don't want for others from the catalog, and reorder them by drag and drop.
 3. Fill in what you already know (goals, habits, tasks) or leave it empty to write by hand.
 4. Print in A4 landscape, at 100%, on one side only, or download the PDF.
-5. Fold and cut by following the five steps shown under the booklet.
+5. Fold and cut by following the steps shown under the booklet.
+
+Want a softer booklet? Tick "Rounded corners": light dotted lines show where to cut the outer corners once it is folded.
 
 Next week, open the tool again: your booklet is still there and the dates are up to date.
 
 The interface and the pages come in French and English. The tool follows your browser's language; the button at the top right switches it, and your choice is remembered.
 
+## Fill it with your AI
+
+Click "Fill it with my AI", describe your week, copy the prompt and paste it into the AI you already use (Claude, ChatGPT, Gemini…). It picks the pages, fills them in and replies with a link that opens your booklet, ready to check and print.
+
+There is no server or API behind this: the whole booklet fits in a link that anyone, or any AI, can write.
+
+```
+https://omartineau.github.io/pocketmodgen/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Go%20running%20twice%7CCall%20Leah&week=2027-W01
+```
+
+- `pages`: eight page ids, from the front cover to the back cover.
+- `pN.field`: the text of a field on page N. `%7C` separates the lines of a list.
+- `week`, `ink`, `corners=1`: optional settings.
+
+Two files, rebuilt from the catalog each time the site is published, give AIs the full rules and every page: [llms.txt](https://omartineau.github.io/pocketmodgen/llms.txt) and [catalog.json](https://omartineau.github.io/pocketmodgen/catalog.json).
+
 ## Everything stays in your browser
 
-There is no server, no account and no analytics. The booklet is saved in your browser's local storage and the PDF is made on your machine. "Copy link" puts the whole booklet, including your text, in the address fragment, which browsers do not send to the server: anyone who receives the link can read that text.
+There is no server, no account and no analytics. The booklet is saved in your browser's local storage and the PDF is made on your machine. "Copy link" puts the whole booklet, including your text, in the address fragment, which browsers do not send to the server: anyone who receives the link can read that text. If you use the AI prompt, the AI you paste it into reads your text too.
 
 ## The layout
 
@@ -71,7 +89,7 @@ export default definePage({
   category: 'notes',
   summary: { fr: 'Pour ne rien laisser filer.', en: 'So nothing slips away.' },
   order: 6,
-  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Idées', en: 'Ideas' } }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'Idées', en: 'Ideas' } }],
   Page({ week, values, t }) {
     return (
       <>
@@ -87,6 +105,7 @@ export default definePage({
 - Every text exists in French and English: the build fails if one is missing.
 - The unit is the millimeter, the origin the top left corner of the page.
 - Stay within `LEFT`, `RIGHT`, `TOP` and `BOTTOM`: home printers leave a blank edge.
+- `chars` is the length that fits without being cut off. It is optional and tells AIs how much they can write.
 - Draw with the building blocks in `src/kit.tsx` and SVG attributes, without CSS classes. The same drawing is used on screen, in print and in the PDF.
 
 To suggest a new goal, add an entry to `src/goals.ts`.
@@ -98,7 +117,7 @@ Node 22 or later.
 ```bash
 npm install
 npm run dev      # local server
-npm test         # weeks, layout, booklets, links, languages, prompt
+npm test         # weeks, layout, booklets, links, languages, AI guide and prompts
 npm run build    # static site in dist/
 ```
 

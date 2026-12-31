@@ -9,8 +9,8 @@ export default definePage({
   summary: { fr: 'Le numéro de la semaine en grand, ses dates et ton intention.', en: 'A big week number, the dates and your intention.' },
   order: 1,
   fields: [
-    { key: 'intention', label: { fr: 'Intention de la semaine', en: 'Intention for the week' }, kind: 'text', placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
-    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'intention', label: { fr: 'Intention de la semaine', en: 'Intention for the week' }, kind: 'text', chars: 54, placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
+    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', chars: 40, placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
   Page({ week, values, t, lang }) {
     const cell = WIDTH / 7

@@ -20,15 +20,33 @@ Le [site](https://omartineau.github.io/pocketmodgen/) montre le pliage en 30 sec
 2. Remplace les pages qui ne te vont pas depuis le catalogue, et déplace-les par glisser-déposer.
 3. Remplis ce que tu connais déjà (objectifs, habitudes, tâches) ou laisse vide pour écrire à la main.
 4. Imprime en A4 paysage, à 100 %, sur une seule face, ou télécharge le PDF.
-5. Plie et coupe en suivant les cinq étapes affichées sous le livret.
+5. Plie et coupe en suivant les étapes affichées sous le livret.
+
+Envie d'un livret plus doux ? Coche « Coins arrondis » : de légers pointillés montrent où couper les coins extérieurs une fois le livret plié.
 
 La semaine suivante, rouvre l'outil : ta composition est gardée et les dates sont à jour.
 
 L'interface et les pages existent en français et en anglais. L'outil suit la langue du navigateur ; le bouton en haut à droite permet d'en changer, et ce choix est retenu.
 
+## Le remplir avec ton IA
+
+Clique sur « Remplir avec mon IA », raconte ta semaine, copie le prompt et colle-le dans l'IA que tu utilises déjà (Claude, ChatGPT, Gemini…). Elle choisit les pages, les remplit et te répond avec un lien qui ouvre ton livret, prêt à relire et à imprimer.
+
+Il n'y a ni serveur ni API derrière : le livret entier tient dans un lien que n'importe qui, ou n'importe quelle IA, peut écrire.
+
+```
+https://omartineau.github.io/pocketmodgen/#pages=couverture,objectifs,semaine,taches,habitudes,notes-lignes,bilan,dos&p2.objectifs=Courir%20deux%20fois%7CAppeler%20Léa&week=2027-W01
+```
+
+- `pages` : huit identifiants de pages, de la couverture au dos.
+- `pN.champ` : le texte d'un champ de la page N. `%7C` sépare les lignes d'une liste.
+- `week`, `ink`, `corners=1` : réglages facultatifs.
+
+Deux fichiers, refaits à partir du catalogue à chaque publication du site, donnent aux IA toutes les règles et toutes les pages : [llms.txt](https://omartineau.github.io/pocketmodgen/llms.txt) et [catalog.json](https://omartineau.github.io/pocketmodgen/catalog.json).
+
 ## Tout reste dans ton navigateur
 
-Il n'y a ni serveur, ni compte, ni mesure d'audience. Le livret est enregistré dans le stockage local du navigateur et le PDF est créé sur ta machine. « Copier le lien » met le livret entier, textes compris, dans l'ancre de l'adresse, que le navigateur n'envoie pas au serveur : toute personne qui reçoit le lien peut lire ces textes.
+Il n'y a ni serveur, ni compte, ni mesure d'audience. Le livret est enregistré dans le stockage local du navigateur et le PDF est créé sur ta machine. « Copier le lien » met le livret entier, textes compris, dans l'ancre de l'adresse, que le navigateur n'envoie pas au serveur : toute personne qui reçoit le lien peut lire ces textes. Si tu utilises le prompt pour IA, l'IA où tu le colles les lit aussi.
 
 ## Le montage
 
@@ -71,7 +89,7 @@ export default definePage({
   category: 'notes',
   summary: { fr: 'Pour ne rien laisser filer.', en: 'So nothing slips away.' },
   order: 6,
-  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Idées', en: 'Ideas' } }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', chars: 24, default: { fr: 'Idées', en: 'Ideas' } }],
   Page({ week, values, t }) {
     return (
       <>
@@ -87,6 +105,7 @@ export default definePage({
 - Chaque texte existe en français et en anglais : la compilation échoue s'il en manque un.
 - L'unité est le millimètre, l'origine le coin haut gauche de la page.
 - Reste entre `LEFT`, `RIGHT`, `TOP` et `BOTTOM` : les imprimantes domestiques laissent un bord blanc.
+- `chars` est la longueur qui tient sans être coupée. Facultatif, il indique aux IA combien elles peuvent écrire.
 - Dessine avec les briques de `src/kit.tsx` et des attributs SVG, sans classe CSS. Le même dessin sert à l'écran, à l'impression et au PDF.
 
 Pour proposer un nouvel objectif, ajoute une entrée dans `src/goals.ts`.
@@ -98,7 +117,7 @@ Node 22 ou plus récent.
 ```bash
 npm install
 npm run dev      # serveur local
-npm test         # semaines, montage, livrets, liens, langues, prompt
+npm test         # semaines, montage, livrets, liens, langues, guide et prompts pour IA
 npm run build    # site statique dans dist/
 ```
 
