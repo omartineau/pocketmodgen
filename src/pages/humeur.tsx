@@ -27,7 +27,7 @@ export default definePage({
         <Heading week={week}>{t({ fr: 'Énergie et humeur', en: 'Energy and mood' })}</Heading>
         {LEVELS.map((level, i) => (
           <g key={i}>
-            <Label x={LEFT} y={top + i * row + 0.9} size={2.4}>
+            <Label x={LEFT} y={top + i * row + 0.9} size={2.4} width={10.4}>
               {t(level)}
             </Label>
             <Rule y={top + i * row} x1={left} />

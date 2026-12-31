@@ -1,27 +1,42 @@
 import displayUrl from './fonts/BricolageGrotesque-ExtraBold.ttf?url'
+import otherDisplayUrl from './fonts/Geologica-ExtraBold.ttf?url'
+import otherTextUrl from './fonts/Geologica-Medium.ttf?url'
+import otherBoldUrl from './fonts/Geologica-Bold.ttf?url'
 import textUrl from './fonts/InstrumentSans-Medium.ttf?url'
 import boldUrl from './fonts/InstrumentSans-Bold.ttf?url'
+import type { Lang } from './i18n'
 
-/**
- * Une famille par graisse : le navigateur et le PDF retrouvent ainsi la police par son seul nom.
- * Format TTF, car jsPDF ne lit pas le WOFF2.
- */
+/** Une famille par graisse : le navigateur et le PDF retrouvent ainsi la police par son seul nom. */
 export const FONTS = {
-  display: { family: 'PMDisplay', url: displayUrl },
-  text: { family: 'PMText', url: textUrl },
-  bold: { family: 'PMBold', url: boldUrl },
+  display: { family: 'PMDisplay' },
+  text: { family: 'PMText' },
+  bold: { family: 'PMBold' },
 } as const
 
 export type FontId = keyof typeof FONTS
+type FontFiles = Record<FontId, string>
 
-export async function loadFonts(): Promise<void> {
-  await Promise.all(
-    Object.values(FONTS).map(async ({ family, url }) => {
-      const face = new FontFace(family, `url("${url}")`)
-      document.fonts.add(await face.load())
-    }),
-  )
+/** Format TTF, car jsPDF ne lit pas le WOFF2. */
+const LATIN: FontFiles = { display: displayUrl, text: textUrl, bold: boldUrl }
+/** Pour les langues dont l'alphabet manque aux polices principales. */
+const GREEK_AND_CYRILLIC: FontFiles = { display: otherDisplayUrl, text: otherTextUrl, bold: otherBoldUrl }
+
+const filesFor = (lang: Lang) => (lang === 'el' || lang === 'bg' || lang === 'uk' ? GREEK_AND_CYRILLIC : LATIN)
+
+let loaded: { files: FontFiles; faces: FontFace[] } | null = null
+
+/** Installe les polices d'une langue sous les mêmes noms de famille que les précédentes. */
+export async function loadFonts(lang: Lang): Promise<void> {
+  const files = filesFor(lang)
+  if (loaded?.files === files) return
+  const faces = await Promise.all((Object.keys(FONTS) as FontId[]).map((id) => new FontFace(FONTS[id].family, `url("${files[id]}")`).load()))
+  for (const face of loaded?.faces ?? []) document.fonts.delete(face)
+  for (const face of faces) document.fonts.add(face)
+  loaded = { files, faces }
 }
+
+/** Fichiers des polices affichées, pour les joindre au PDF. */
+export const fontFiles = () => loaded?.files ?? LATIN
 
 const context = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
 

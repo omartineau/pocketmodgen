@@ -1,6 +1,6 @@
 import { findPage } from './catalog'
 import { findGoal, GOALS, type Goal } from './goals'
-import { LANGS, type Localized } from './i18n'
+import type { Localized } from './i18n'
 import { INKS, type InkId } from './ink'
 import type { Values } from './page'
 
@@ -41,7 +41,7 @@ export function swapSlots(booklet: Booklet, a: number, b: number): Booklet {
   return { ...booklet, slots }
 }
 
-const isLocalized = (v: unknown): v is Localized => isRecord(v) && LANGS.every((lang) => typeof v[lang] === 'string')
+const isLocalized = (v: unknown): v is Localized => isRecord(v) && typeof v.fr === 'string' && typeof v.en === 'string'
 const clip = (s: string) => s.slice(0, MAX_TEXT)
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)

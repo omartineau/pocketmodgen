@@ -26,7 +26,7 @@ Envie d'un livret plus doux ? Coche « Coins arrondis » : de légers pointillé
 
 La semaine suivante, rouvre l'outil : ta composition est gardée et les dates sont à jour.
 
-L'interface et les pages existent en français et en anglais. L'outil suit la langue du navigateur ; le bouton en haut à droite permet d'en changer, et ce choix est retenu.
+L'interface et les pages existent en 28 langues : les 24 langues officielles de l'Union européenne, le norvégien, l'islandais, l'ukrainien et le portugais du Brésil. L'outil suit la langue du navigateur ; le menu en haut à droite permet d'en changer, et ce choix est retenu.
 
 ## Le remplir avec ton IA
 
@@ -102,13 +102,26 @@ export default definePage({
 })
 ```
 
-- Chaque texte existe en français et en anglais : la compilation échoue s'il en manque un.
+- Chaque texte existe en français et en anglais : la compilation échoue s'il en manque un. Les autres langues affichent l'anglais tant que personne ne l'a traduit.
 - L'unité est le millimètre, l'origine le coin haut gauche de la page.
 - Reste entre `LEFT`, `RIGHT`, `TOP` et `BOTTOM` : les imprimantes domestiques laissent un bord blanc.
 - `chars` est la longueur qui tient sans être coupée. Facultatif, il indique aux IA combien elles peuvent écrire.
 - Dessine avec les briques de `src/kit.tsx` et des attributs SVG, sans classe CSS. Le même dessin sert à l'écran, à l'impression et au PDF.
 
 Pour proposer un nouvel objectif, ajoute une entrée dans `src/goals.ts`.
+
+## Corriger ou ajouter une langue
+
+Le français et l'anglais sont écrits dans le code. Chaque autre langue est un fichier de `src/locales/`, où le texte anglais sert de clé :
+
+```json
+"My week": "Meine Woche",
+"Week {n}": "Woche {n}"
+```
+
+Ces traductions ont été écrites par une IA et n'ont pas été relues par des personnes dont c'est la langue. Si une phrase sonne faux dans la tienne, modifie le fichier sur GitHub et ouvre une pull request : il n'y a rien d'autre à changer.
+
+Pour ajouter une langue, mets son nom dans `src/i18n.ts`, ses jours, ses mois et son format de date dans `src/dates.ts`, et ses textes dans `src/locales/`. `node tools/translations.mjs` liste ce qui manque ou ne sert plus. Pour un alphabet autre que latin, grec ou cyrillique, il faut aussi compléter les polices, voir `tools/fonts/build.sh`.
 
 ## Développement
 
@@ -125,6 +138,6 @@ Chaque envoi sur `main` lance les tests puis publie le site sur GitHub Pages. La
 
 ## Licence
 
-Code sous licence [MIT](LICENSE). Les polices [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) et [Instrument Sans](https://github.com/Instrument/instrument-sans) sont sous licence SIL Open Font License (textes dans `src/fonts/`).
+Code sous licence [MIT](LICENSE). Les polices [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), [Instrument Sans](https://github.com/Instrument/instrument-sans) et [Geologica](https://github.com/googlefonts/geologica) sont sous licence SIL Open Font License (textes dans `src/fonts/`).
 
 Le principe du livret plié à partir d'une feuille vient du [PocketMod](https://pocketmod.com). Ce projet n'y est pas affilié.

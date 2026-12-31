@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Column, Heading, Label, LEFT, Rules } from '../kit'
+import { BOTTOM, Column, Heading, Label, LEFT, Rules, WIDTH } from '../kit'
 
 export default definePage({
   id: 'rendez-vous',
@@ -11,13 +11,13 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'Rendez-vous', en: 'Appointments' })}</Heading>
-        <Label x={LEFT} y={19.6}>
+        <Label x={LEFT} y={19.6} width={10.5}>
           {t({ fr: 'Jour', en: 'Day' })}
         </Label>
-        <Label x={LEFT + 13} y={19.6}>
+        <Label x={LEFT + 13} y={19.6} width={10.5}>
           {t({ fr: 'Heure', en: 'Time' })}
         </Label>
-        <Label x={LEFT + 26} y={19.6}>
+        <Label x={LEFT + 26} y={19.6} width={WIDTH - 26}>
           {t({ fr: 'Avec qui, où, pour quoi', en: 'Who, where, what for' })}
         </Label>
         <Rules from={28} to={BOTTOM} step={7.1} />

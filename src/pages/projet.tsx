@@ -17,10 +17,10 @@ export default definePage({
       <>
         <Heading week={week}>{values.titre}</Heading>
         <Section y={20} label={t({ fr: 'À la fin de la semaine, on a', en: 'By the end of the week, we have' })} lines={2} />
-        <Label x={LEFT} y={39}>
+        <Label x={LEFT} y={39} width={due - LEFT - 2}>
           {t({ fr: 'Prochaines actions', en: 'Next actions' })}
         </Label>
-        <Label x={RIGHT} y={39} anchor="end">
+        <Label x={RIGHT} y={39} anchor="end" width={13}>
           {t({ fr: 'Pour le', en: 'Due' })}
         </Label>
         <Checklist items={toList(values.actions)} from={46} to={79.5} x2={due - 2} />

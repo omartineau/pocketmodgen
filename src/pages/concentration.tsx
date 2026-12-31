@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Circle, Heading, Label, LEFT, RIGHT, Rule } from '../kit'
+import { BOTTOM, Circle, Heading, Label, LEFT, RIGHT, Rule, WIDTH } from '../kit'
 
 export default definePage({
   id: 'concentration',
@@ -13,10 +13,10 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'Concentration', en: 'Focus' })}</Heading>
-        <Label x={LEFT} y={19.8} size={2.4}>
+        <Label x={LEFT} y={19.8} size={2.4} width={20}>
           {t({ fr: 'Tâche', en: 'Task' })}
         </Label>
-        <Label x={RIGHT} y={19.8} size={2.4} anchor="end">
+        <Label x={RIGHT} y={19.8} size={2.4} anchor="end" width={WIDTH - 22}>
           {t({ fr: '1 rond = 25 min', en: '1 circle = 25 min' })}
         </Label>
         {Array.from({ length: rows }, (_, i) => {

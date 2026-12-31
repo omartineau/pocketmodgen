@@ -18,7 +18,7 @@ interface Props {
 function position(index: number, t: Translate): string {
   if (index === 0) return t({ fr: 'Couverture', en: 'Front cover' })
   if (index === SLOT_COUNT - 1) return t({ fr: 'Dos', en: 'Back cover' })
-  return `Page ${index + 1}`
+  return t({ fr: 'Page {n}', en: 'Page {n}' }, { n: index + 1 })
 }
 
 export function Editor({ slot, index, week, ink, onEdit, onMove }: Props) {
@@ -78,10 +78,10 @@ function FieldInput({ field, value, onChange }: { field: Field; value: string; o
         <textarea rows={Math.min(field.max, 6)} value={value} placeholder={field.placeholder && t(field.placeholder)} onInput={(e) => onChange(e.currentTarget.value)} />
         {extra > 0 && (
           <span class="warning">
-            {t({
-              fr: `La page a ${field.max} lignes : ${extra === 1 ? 'la dernière ne sera pas imprimée' : `les ${extra} dernières ne seront pas imprimées`}.`,
-              en: `This page has ${field.max} lines: the last ${extra === 1 ? 'one' : extra} will not be printed.`,
-            })}
+            {t(
+              { fr: 'Lignes en trop, qui ne seront pas imprimées : {n} (maximum : {max}).', en: 'Extra lines that will not be printed: {n} (maximum: {max}).' },
+              { n: extra, max: field.max },
+            )}
           </span>
         )}
       </label>

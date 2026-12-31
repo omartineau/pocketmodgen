@@ -1,5 +1,5 @@
 import { definePage, toList } from '../page'
-import { BOTTOM, Circle, Heading, Label, LEFT, RIGHT, Rule, Text } from '../kit'
+import { BOTTOM, Circle, FillIn, Heading, Label, LEFT, RIGHT, Rule, Text } from '../kit'
 
 export default definePage({
   id: 'seances',
@@ -31,15 +31,9 @@ export default definePage({
                 {i + 1}
               </Text>
               <Rule y={y + 7.4} x1={LEFT + 7} />
-              <Label x={LEFT} y={y + 12.8} size={2.4}>
-                {t({ fr: 'Jour', en: 'Day' })}
-              </Label>
-              <Rule y={y + 13.2} x1={LEFT + 6.5} x2={middle - 3} />
-              <Label x={middle} y={y + 12.8} size={2.4}>
-                {t({ fr: 'Durée', en: 'Time' })}
-              </Label>
-              <Rule y={y + 13.2} x1={middle + 8} />
-              <Label x={LEFT} y={y + 18} size={2.4}>
+              <FillIn label={t({ fr: 'Jour', en: 'Day' })} x={LEFT} x2={middle - 3} y={y + 12.8} size={2.4} />
+              <FillIn label={t({ fr: 'Durée', en: 'Duration' })} x={middle} x2={RIGHT} y={y + 12.8} size={2.4} />
+              <Label x={LEFT} y={y + 18} size={2.4} width={11.6}>
                 {t({ fr: 'Ressenti', en: 'Feeling' })}
               </Label>
               {[0, 1, 2, 3, 4].map((n) => (

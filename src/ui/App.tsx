@@ -1,15 +1,16 @@
-import { useEffect, useLayoutEffect, useState } from 'preact/hooks'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'preact/hooks'
 import { replaceSlot, slotsOf, swapSlots, type Booklet, type Slot } from '../booklet'
 import { copyText } from '../clipboard'
 import type { Goal } from '../goals'
-import { LangContext, useLangSetting, type Localized } from '../i18n'
+import { LangContext, translate, type Lang, type Localized, type Translate } from '../i18n'
 import type { InkId } from '../ink'
+import { useLangSetting } from '../language'
 import type { OpenedLink } from '../link'
 import { buildPdf, download } from '../pdf'
 import { Sheet } from '../Sheet'
 import { NAME, TAGLINE } from '../site'
 import { shareUrl, takeLink, useBooklet } from '../store'
-import { defaultWeek, shiftWeek, weekTag } from '../week'
+import { defaultWeek, shiftWeek, weekId } from '../week'
 import { AiDialog } from './AiDialog'
 import { Board } from './Board'
 import { Editor } from './Editor'
@@ -38,18 +39,26 @@ const MESSAGES = {
     fr: 'Lien copié. Il contient les pages choisies et les textes saisis.',
     en: 'Link copied. It holds the pages you chose and the text you typed.',
   },
+  langFailed: {
+    fr: 'Cette langue n’a pas pu être chargée. Vérifie ta connexion, puis choisis-la à nouveau.',
+    en: 'This language could not be loaded. Check your connection, then choose it again.',
+  },
 } satisfies Record<string, Localized>
 
 type MessageId = keyof typeof MESSAGES
 const linkMessage = ({ partial }: OpenedLink): MessageId | null => (partial ? 'fromPartialLink' : 'fromLink')
 
-export function App() {
-  const [lang, setLang] = useLangSetting()
+export function App({ initialLang }: { initialLang: Lang }) {
   const [link] = useState(takeLink)
   const { booklet, change, undo, canUndo } = useBooklet(link?.booklet)
   const [week, setWeek] = useState(() => link?.week ?? defaultWeek(new Date()))
   const [selected, setSelected] = useState(1)
   const [message, setMessage] = useState(link && linkMessage(link))
+  const [lang, setLang] = useLangSetting(
+    initialLang,
+    useCallback(() => setMessage('langFailed'), []),
+  )
+  const t: Translate = (text, variables) => translate(lang, text, variables)
   const [busy, setBusy] = useState(false)
   const [introOpen, setIntroOpen] = useState(() => !introSeen())
   const [aiOpen, setAiOpen] = useState(false)
@@ -90,7 +99,7 @@ export function App() {
   async function savePdf() {
     setBusy(true)
     setMessage(null)
-    const name = `pocketmod-${week.year}-${weekTag(week, lang, 2)}`
+    const name = `pocketmod-${weekId(week)}`
     try {
       const sheet = document.getElementById(PRINT_SHEET_ID) as unknown as SVGElement
       download(await buildPdf(sheet, name), `${name}.pdf`)
@@ -105,7 +114,7 @@ export function App() {
   async function share() {
     const url = shareUrl(booklet)
     if (await copyText(url)) setMessage('linkCopied')
-    else window.prompt(lang === 'fr' ? 'Copie ce lien :' : 'Copy this link:', url)
+    else window.prompt(t({ fr: 'Copie ce lien :', en: 'Copy this link:' }), url)
   }
 
   return (
@@ -129,9 +138,9 @@ export function App() {
           onIntro={() => setIntroOpen(true)}
         />
         <p class="message" role="status" hidden={!message}>
-          {message && MESSAGES[message][lang]}
+          {message && t(MESSAGES[message])}
           <button type="button" class="link" onClick={() => setMessage(null)}>
-            {lang === 'fr' ? 'Fermer' : 'Close'}
+            {t({ fr: 'Fermer', en: 'Close' })}
           </button>
         </p>
         <main class="layout">

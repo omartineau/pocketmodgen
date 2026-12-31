@@ -1,6 +1,7 @@
 /** Semaines ISO : elles commencent le lundi, la semaine 1 contient le premier jeudi de l'année. */
 
-import { LANGS, type Lang } from './i18n'
+import { dateRange, dayNames, monthTitle, weekLabel } from './dates'
+import type { Lang } from './i18n'
 
 const DAY = 86_400_000
 
@@ -21,7 +22,7 @@ export function weekOf(date: Date): Week {
 }
 
 function weekOfNoon(noon: Date): Week {
-  const monday = new Date(noon.getTime() - ((noon.getUTCDay() + 6) % 7) * DAY)
+  const monday = new Date(noon.getTime() - (weekdayIndex(noon)) * DAY)
   const thursday = new Date(monday.getTime() + 3 * DAY)
   const year = thursday.getUTCFullYear()
   const number = Math.floor((thursday.getTime() - atNoon(year, 0, 1).getTime()) / DAY / 7) + 1
@@ -57,41 +58,19 @@ export function defaultWeek(today: Date): Week {
   return (today.getDay() + 6) % 7 >= 4 ? shiftWeek(week, 1) : week
 }
 
-// L'anglais britannique, car il va avec le format A4 et les semaines qui commencent le lundi.
-const LOCALES: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB' }
+const weekdayIndex = (d: Date) => (d.getUTCDay() + 6) % 7
 
-const formatter = (options: Intl.DateTimeFormatOptions) => {
-  const formats = Object.fromEntries(
-    LANGS.map((lang) => [lang, new Intl.DateTimeFormat(LOCALES[lang], { ...options, timeZone: 'UTC' })]),
-  ) as Record<Lang, Intl.DateTimeFormat>
-  return (d: Date, lang: Lang) => formats[lang].format(d)
-}
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-const weekday = formatter({ weekday: 'long' })
-const monthLong = formatter({ month: 'long' })
-const monthShort = formatter({ month: 'short' })
-
-export const dayName = (d: Date, lang: Lang) => capitalize(weekday(d, lang))
-export const dayShort = (d: Date, lang: Lang) => dayName(d, lang).slice(0, 3)
-export const dayInitial = (d: Date, lang: Lang) => dayName(d, lang).charAt(0)
+export const dayName = (d: Date, lang: Lang) => dayNames(lang, weekdayIndex(d)).full
+export const dayShort = (d: Date, lang: Lang) => dayNames(lang, weekdayIndex(d)).short
+export const dayInitial = (d: Date, lang: Lang) => dayNames(lang, weekdayIndex(d)).initial
 export const dayNumber = (d: Date) => d.getUTCDate()
-export const monthName = (d: Date, lang: Lang) => capitalize(monthLong(d, lang))
+export const monthName = (d: Date, lang: Lang) => monthTitle(lang, d.getUTCMonth())
 
-/** « S53 » en français, « W53 » en anglais. */
-export const weekTag = (week: Week, lang: Lang, digits = 1) =>
-  `${lang === 'fr' ? 'S' : 'W'}${String(week.number).padStart(digits, '0')}`
+/** « S53 » en français, « W53 » en anglais, « KW53 » en allemand. */
+export const weekTag = (week: Week, lang: Lang) => weekLabel(lang, week.number)
 
 /** « 5 – 11 janvier 2026 », « 28 déc. 2026 – 3 janv. 2027 », « 28 Dec 2026 – 3 Jan 2027 » */
-export function weekRange({ days }: Week, lang: Lang): string {
-  const [a, b] = [days[0], days[6]]
-  const day = (d: Date) => (lang === 'fr' && dayNumber(d) === 1 ? '1er' : String(dayNumber(d)))
-  const yearA = a.getUTCFullYear()
-  const yearB = b.getUTCFullYear()
-  if (a.getUTCMonth() === b.getUTCMonth()) return `${day(a)} – ${day(b)} ${monthLong(b, lang)} ${yearB}`
-  const start = `${day(a)} ${monthShort(a, lang)}${yearA === yearB ? '' : ` ${yearA}`}`
-  return `${start} – ${day(b)} ${monthShort(b, lang)} ${yearB}`
-}
+export const weekRange = ({ days }: Week, lang: Lang) => dateRange(lang, days[0], days[6])
 
 /** Grille d'un mois, du lundi au dimanche ; `null` pour les cases hors du mois. */
 export function monthGrid(year: number, month: number): (Date | null)[][] {

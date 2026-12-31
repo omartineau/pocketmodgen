@@ -1,5 +1,5 @@
 import { definePage } from '../page'
-import { BOTTOM, Checklist, Heading, Label, LEFT, Rule } from '../kit'
+import { BOTTOM, Checklist, Heading, Label, LEFT, Rule, WIDTH } from '../kit'
 
 const SECTIONS = [
   { fr: 'Lire', en: 'Read' },
@@ -23,7 +23,7 @@ export default definePage({
           const y = top + i * height
           return (
             <g key={i}>
-              <Label x={LEFT} y={y + 5} size={2.9}>
+              <Label x={LEFT} y={y + 5} size={2.9} width={WIDTH}>
                 {t(label)}
               </Label>
               <Checklist from={y + 12} to={y + height - 1} step={6.4} />

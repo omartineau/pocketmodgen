@@ -17,7 +17,7 @@ export default definePage({
     return (
       <>
         <Box x={LEFT} y={TOP} width={WIDTH} height={BOTTOM - TOP} radius={2.4} />
-        <Paragraph x={LEFT + 5} y={25} size={10.5} font="display" leading={10.6} width={WIDTH - 10} maxLines={4}>
+        <Paragraph x={LEFT + 5} y={25} size={10.5} font="display" leading={10.6} width={WIDTH - 10} maxLines={4} fit>
           {values.titre}
         </Paragraph>
         <Paragraph x={LEFT + 5} y={69} size={3.6} width={WIDTH - 10} maxLines={3}>
@@ -25,9 +25,9 @@ export default definePage({
         </Paragraph>
         <Rule y={84} x1={LEFT + 5} x2={RIGHT - 5} weight={0.55} tone="full" />
         <Text x={LEFT + 5} y={89} size={2.9} font="bold" width={WIDTH - 10}>
-          {t({ fr: `Semaine ${week.number}`, en: `Week ${week.number}` })}
+          {t({ fr: 'Semaine {n}', en: 'Week {n}' }, { n: week.number })}
         </Text>
-        <Text x={LEFT + 5} y={93.4} size={2.7} width={WIDTH - 10}>
+        <Text x={LEFT + 5} y={93.4} size={2.7} width={WIDTH - 10} fit={!values.nom}>
           {values.nom || weekRange(week, lang)}
         </Text>
       </>

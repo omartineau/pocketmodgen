@@ -67,10 +67,13 @@ export function Library({ booklet, week, selected, onGoal, onPage, onAi }: Props
       <section>
         <h2>{t({ fr: 'Catalogue', en: 'Catalog' })}</h2>
         <p class="hint">
-          {t({
-            fr: `Clique sur une page pour la mettre à la place de la page ${selected + 1}, ou glisse-la où tu veux.`,
-            en: `Click a page to put it in place of page ${selected + 1}, or drag it wherever you like.`,
-          })}
+          {t(
+            {
+              fr: 'Clique sur une page pour la mettre à la place de la page {n}, ou glisse-la où tu veux.',
+              en: 'Click a page to put it in place of page {n}, or drag it wherever you like.',
+            },
+            { n: selected + 1 },
+          )}
         </p>
         <div class="filters" role="group" aria-label={t({ fr: 'Filtrer le catalogue', en: 'Filter the catalog' })}>
           {filters.map((f) => (

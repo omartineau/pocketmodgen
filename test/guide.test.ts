@@ -38,7 +38,7 @@ test('les liens donnés en exemple s’ouvrent sans rien perdre', () => {
     expect(current.startsWith(`${site}#`) && example.startsWith(`${site}#`)).toBe(true)
     expect(parseLink(new URL(current).hash)).toMatchObject({ partial: false, booklet: { slots: defaultBooklet().slots } })
     expect(weekId(parseLink(new URL(current).hash)!.week!)).toBe('2027-W06')
-    expect(parseLink(new URL(example).hash)).toMatchObject({ partial: false, booklet: { slots: exampleBooklet(lang).slots } })
+    expect(parseLink(new URL(example).hash)).toMatchObject({ partial: false, booklet: { slots: exampleBooklet(lang === 'fr' ? 'fr' : 'en').slots } })
   }
   expect(links(llmsTxt()).every((url) => url.startsWith(SITE_URL))).toBe(true)
 })

@@ -86,7 +86,7 @@ function BoardPage({ booklet, week, selected, onSelect, onSwap, onDropPage, inde
       tabIndex={0}
       class={`board-page${over ? ' over' : ''}`}
       aria-pressed={selected === index}
-      aria-label={`Page ${index + 1}${t({ fr: ' : ', en: ': ' })}${page ? t(page.name) : ''}`}
+      aria-label={t({ fr: 'Page {n} : {name}', en: 'Page {n}: {name}' }, { n: index + 1, name: page ? t(page.name) : '' })}
       draggable
       onClick={() => onSelect(index)}
       onKeyDown={(e) => {

@@ -6,7 +6,7 @@
 import { decodeBooklet, fallbackSlot, parseBooklet, SLOT_COUNT, slotsOf, type Booklet, type Slot } from './booklet'
 import { findPage } from './catalog'
 import { findGoal, GOALS } from './goals'
-import type { Lang } from './i18n'
+import { translate, type Lang } from './i18n'
 import { INKS, type InkId } from './ink'
 import { toList } from './page'
 import { parseWeek, weekId, type Week } from './week'
@@ -98,7 +98,7 @@ export function readableHash(booklet: Booklet, lang: Lang, week?: Week): string 
     for (const field of findPage(slot.page)?.fields ?? []) {
       const value = slot.values[field.key]
       if (value === undefined) continue
-      const text = typeof value === 'string' ? value : value[lang]
+      const text = typeof value === 'string' ? value : translate(lang, value)
       params.push(`p${i + 1}.${field.key}=${encode(field.kind === 'list' ? toList(text).join(LIST_SEPARATOR) : text)}`)
     }
   })

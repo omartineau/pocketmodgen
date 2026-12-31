@@ -1,10 +1,13 @@
-import type { Lang } from './i18n'
+import { isSource, LANG_NAMES, type Lang } from './i18n'
 import { NAME, REPO, REPO_SLUG } from './site'
 
 /** Le message à coller dans une IA pour obtenir sa propre version du site, publiée. */
 export function buildPrompt(wish: string, lang: Lang): string {
-  return lang === 'fr' ? french(wish.trim()) : english(wish.trim())
+  return lang === 'fr' ? french(wish.trim()) : english(wish.trim()) + answerIn(lang)
 }
+
+/** Les prompts sont écrits en français et en anglais. Dans les autres langues, l'IA lit l'anglais et répond dans la bonne. */
+export const answerIn = (lang: Lang) => (isSource(lang) ? '' : `\n\nMy language is ${LANG_NAMES[lang]} (${lang}). Write everything you say to me in that language.`)
 
 const REPO_NAME = REPO_SLUG.split('/')[1]
 
@@ -21,7 +24,7 @@ Procède dans cet ordre :
 1. Vérifie que j'ai un compte GitHub et que tu y as accès (\`gh auth status\`). Sinon, aide-moi à le créer et à me connecter.
 2. Fais un fork du projet sur mon compte, puis récupère-le : \`gh repo fork ${REPO_SLUG} --clone\`.
 3. Lis README.md, puis src/pages/ (un fichier par page), src/kit.tsx (les briques de dessin) et src/goals.ts (les objectifs).
-4. Fais mes changements en suivant les règles du README : tout texte existe en français et en anglais, les mesures sont en millimètres, le dessin reste dans les marges.
+4. Fais mes changements en suivant les règles du README : tout texte existe en français et en anglais (une langue de src/locales/ sans traduction affiche l'anglais), les mesures sont en millimètres, le dessin reste dans les marges.
 5. Dans src/site.ts, mets le nom de mon site et l'adresse de mon fork. Garde le fichier LICENSE.
 6. Lance \`npm install\`, \`npm test\` et \`npm run build\`, corrige ce qui échoue, puis montre-moi le résultat avec \`npm run dev\`. Attends mon accord avant de publier.
 7. Publie : active GitHub Actions sur le fork (onglet Actions, désactivé par défaut sur une copie), puis GitHub Pages avec la source « GitHub Actions » (\`gh api -X POST repos/MON-COMPTE/${REPO_NAME}/pages -f build_type=workflow\`), et envoie les changements sur la branche main.
@@ -42,7 +45,7 @@ Work in this order:
 1. Check that I have a GitHub account and that you can use it (\`gh auth status\`). If not, help me create one and sign in.
 2. Fork the project to my account and download it: \`gh repo fork ${REPO_SLUG} --clone\`.
 3. Read README.md, then src/pages/ (one file per page), src/kit.tsx (the drawing blocks) and src/goals.ts (the goals).
-4. Make my changes following the rules in the README: every text exists in French and English, measurements are in millimeters, the drawing stays within the margins.
+4. Make my changes following the rules in the README: every text exists in French and English (a language in src/locales/ without a translation shows the English), measurements are in millimeters, the drawing stays within the margins.
 5. In src/site.ts, put the name of my site and the address of my fork. Keep the LICENSE file.
 6. Run \`npm install\`, \`npm test\` and \`npm run build\`, fix anything that fails, then show me the result with \`npm run dev\`. Wait for my approval before publishing.
 7. Publish: turn on GitHub Actions on the fork (Actions tab, off by default on a copy), then GitHub Pages with "GitHub Actions" as the source (\`gh api -X POST repos/MY-ACCOUNT/${REPO_NAME}/pages -f build_type=workflow\`), and push the changes to the main branch.

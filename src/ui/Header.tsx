@@ -1,7 +1,8 @@
-import { LANG_NAMES, otherLang, useLang, useT, type Lang } from '../i18n'
+import { useLang, useT, type Lang } from '../i18n'
 import { INKS, type InkId } from '../ink'
 import { NAME, TAGLINE } from '../site'
 import { weekRange, type Week } from '../week'
+import { LanguageMenu } from './LanguageMenu'
 
 interface Props {
   week: Week
@@ -22,7 +23,6 @@ interface Props {
 export function Header(p: Props) {
   const t = useT()
   const lang = useLang()
-  const other = otherLang(lang)
   return (
     <header class="header">
       <div class="brand">
@@ -46,7 +46,7 @@ export function Header(p: Props) {
           ‹
         </button>
         <button type="button" class="week-name" title={t({ fr: 'Revenir à la semaine proposée', en: 'Back to the suggested week' })} onClick={() => p.onWeek(0)}>
-          <strong>{t({ fr: `Semaine ${p.week.number}`, en: `Week ${p.week.number}` })}</strong>
+          <strong>{t({ fr: 'Semaine {n}', en: 'Week {n}' }, { n: p.week.number })}</strong>
           <span>{weekRange(p.week, lang)}</span>
         </button>
         <button type="button" class="icon" aria-label={t({ fr: 'Semaine suivante', en: 'Next week' })} onClick={() => p.onWeek(1)}>
@@ -68,9 +68,7 @@ export function Header(p: Props) {
       </fieldset>
 
       <div class="actions">
-        <button type="button" class="quiet" lang={other} onClick={() => p.onLang(other)}>
-          {LANG_NAMES[other]}
-        </button>
+        <LanguageMenu onLang={p.onLang} />
         <button type="button" class="quiet" disabled={!p.canUndo} onClick={p.onUndo}>
           {t({ fr: 'Annuler', en: 'Undo' })}
         </button>

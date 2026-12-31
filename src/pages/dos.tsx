@@ -16,12 +16,12 @@ export default definePage({
     return (
       <>
         <Heading week={week}>{t({ fr: 'Pour la suite', en: 'Next up' })}</Heading>
-        <Label x={LEFT} y={BODY + 1.5}>
+        <Label x={LEFT} y={BODY + 1.5} width={WIDTH}>
           {t({ fr: 'À reporter la semaine prochaine', en: 'Carry over to next week' })}
         </Label>
         <Checklist from={BODY + 9} to={y - 5} />
         <Box x={LEFT} y={y} width={WIDTH} height={BOTTOM - y} filled />
-        <Label x={LEFT + 3} y={y + 5}>
+        <Label x={LEFT + 3} y={y + 5} width={WIDTH - 6}>
           {t({ fr: 'Trouvé ? Merci de me le rendre', en: 'Found this? Please return it to me' })}
         </Label>
         {[values.nom, values.contact].map((value, i) => {
