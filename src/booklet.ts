@@ -1,5 +1,6 @@
 import { findPage } from './catalog'
 import { findGoal, GOALS, type Goal } from './goals'
+import { LANGS, type Localized } from './i18n'
 import { INKS, type InkId } from './ink'
 import type { Values } from './page'
 
@@ -36,6 +37,9 @@ export function swapSlots(booklet: Booklet, a: number, b: number): Booklet {
   return { ...booklet, slots }
 }
 
+const isLocalized = (v: unknown): v is Localized => isRecord(v) && LANGS.every((lang) => typeof v[lang] === 'string')
+const clip = (s: string) => s.slice(0, MAX_TEXT)
+
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /** Relit un livret venu du stockage ou d'un lien. Renvoie `null` s'il est inutilisable. */
@@ -53,8 +57,10 @@ export function parseBooklet(data: unknown): Booklet | null {
     const given = isRecord(raw.values) ? raw.values : {}
     const values: Values = {}
     for (const { key } of page.fields ?? []) {
+      if (!Object.hasOwn(given, key)) continue
       const value = given[key]
-      if (Object.hasOwn(given, key) && typeof value === 'string') values[key] = value.slice(0, MAX_TEXT)
+      if (typeof value === 'string') values[key] = clip(value)
+      else if (isLocalized(value)) values[key] = { fr: clip(value.fr), en: clip(value.en) }
     }
     slots.push({ page: page.id, values })
   }

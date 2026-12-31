@@ -6,7 +6,8 @@ import type { ComponentChildren } from 'preact'
 import { FONTS, textWidth, truncate, wrapText, type FontId } from './fonts'
 import { PAGE } from './imposition'
 import { useInk, type Ink } from './ink'
-import type { Week } from './week'
+import { useLang } from './i18n'
+import { weekTag, type Week } from './week'
 
 /** Zone utile. Les marges couvrent la bande que les imprimantes domestiques laissent blanche. */
 export const LEFT = 6
@@ -67,8 +68,10 @@ export function Paragraph({
 
 /** Titre de page, avec le numéro de semaine à droite. */
 export function Heading({ week, children }: { week?: Week; children: string }) {
+  const lang = useLang()
   const available = WIDTH - (week ? 9 : 0)
-  const size = Math.min(5.6, (5.6 * available) / textWidth(children, 5.6, 'display'))
+  // Un soupçon de marge : à largeur exacte, l'arrondi ferait tronquer le titre.
+  const size = Math.min(5.6, (5.6 * available * 0.99) / textWidth(children, 5.6, 'display'))
   return (
     <>
       <Text x={LEFT} y={12.6} size={Math.max(size, 3.6)} font="display" width={available}>
@@ -76,7 +79,7 @@ export function Heading({ week, children }: { week?: Week; children: string }) {
       </Text>
       {week && (
         <Text x={RIGHT} y={12.6} size={2.7} font="bold" anchor="end">
-          {`S${week.number}`}
+          {weekTag(week, lang)}
         </Text>
       )}
       <Rule y={15.2} weight={0.55} tone="full" />

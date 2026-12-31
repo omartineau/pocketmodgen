@@ -1,3 +1,4 @@
+import { LANG_NAMES, useLang, useT, type Lang } from '../i18n'
 import { INKS, type InkId } from '../ink'
 import { weekRange, type Week } from '../week'
 
@@ -13,51 +14,58 @@ interface Props {
   onPdf: () => void
   busy: boolean
   onPrint: () => void
+  onLang: (lang: Lang) => void
 }
 
 export function Header(p: Props) {
+  const t = useT()
+  const lang = useLang()
+  const other: Lang = lang === 'fr' ? 'en' : 'fr'
   return (
     <header class="header">
       <h1 class="brand">Pocketmod</h1>
 
-      <div class="week" role="group" aria-label="Semaine du livret">
-        <button type="button" class="icon" aria-label="Semaine précédente" onClick={() => p.onWeek(-1)}>
+      <div class="week" role="group" aria-label={t({ fr: 'Semaine du livret', en: 'Week of the booklet' })}>
+        <button type="button" class="icon" aria-label={t({ fr: 'Semaine précédente', en: 'Previous week' })} onClick={() => p.onWeek(-1)}>
           ‹
         </button>
-        <button type="button" class="week-name" title="Revenir à la semaine proposée" onClick={() => p.onWeek(0)}>
-          <strong>Semaine {p.week.number}</strong>
-          <span>{weekRange(p.week)}</span>
+        <button type="button" class="week-name" title={t({ fr: 'Revenir à la semaine proposée', en: 'Back to the suggested week' })} onClick={() => p.onWeek(0)}>
+          <strong>{t({ fr: `Semaine ${p.week.number}`, en: `Week ${p.week.number}` })}</strong>
+          <span>{weekRange(p.week, lang)}</span>
         </button>
-        <button type="button" class="icon" aria-label="Semaine suivante" onClick={() => p.onWeek(1)}>
+        <button type="button" class="icon" aria-label={t({ fr: 'Semaine suivante', en: 'Next week' })} onClick={() => p.onWeek(1)}>
           ›
         </button>
       </div>
 
       <fieldset class="pen">
-        <legend class="sr-only">Couleur de l’encre</legend>
+        <legend class="sr-only">{t({ fr: 'Couleur de l’encre', en: 'Ink color' })}</legend>
         {(Object.keys(INKS) as InkId[]).map((id) => (
-          <label key={id} style={{ '--slider': INKS[id].color }} title={INKS[id].label}>
+          <label key={id} style={{ '--slider': INKS[id].color }} title={t(INKS[id].label)}>
             <input type="radio" name="ink" value={id} checked={p.ink === id} onChange={() => p.onInk(id)} />
-            <span class="sr-only">{INKS[id].label}</span>
+            <span class="sr-only">{t(INKS[id].label)}</span>
           </label>
         ))}
         <span class="pen-name" aria-hidden="true">
-          {INKS[p.ink].label}
+          {t(INKS[p.ink].label)}
         </span>
       </fieldset>
 
       <div class="actions">
+        <button type="button" class="quiet" lang={other} onClick={() => p.onLang(other)}>
+          {LANG_NAMES[other]}
+        </button>
         <button type="button" class="quiet" disabled={!p.canUndo} onClick={p.onUndo}>
-          Annuler
+          {t({ fr: 'Annuler', en: 'Undo' })}
         </button>
         <button type="button" class="quiet" onClick={p.onShare}>
-          Copier le lien
+          {t({ fr: 'Copier le lien', en: 'Copy link' })}
         </button>
         <button type="button" class="secondary" disabled={p.busy} onClick={p.onPdf}>
-          {p.busy ? 'Création…' : 'Télécharger le PDF'}
+          {p.busy ? t({ fr: 'Création…', en: 'Creating…' }) : t({ fr: 'Télécharger le PDF', en: 'Download PDF' })}
         </button>
         <button type="button" class="primary" onClick={p.onPrint}>
-          Imprimer
+          {t({ fr: 'Imprimer', en: 'Print' })}
         </button>
       </div>
     </header>

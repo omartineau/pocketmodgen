@@ -1,5 +1,6 @@
 import { SLOT_COUNT, type Slot } from '../booklet'
 import { findPage } from '../catalog'
+import { useT, type Translate } from '../i18n'
 import type { InkId } from '../ink'
 import { resolveValues, toList, type Field } from '../page'
 import { PagePreview } from '../Sheet'
@@ -14,17 +15,22 @@ interface Props {
   onMove: (by: -1 | 1) => void
 }
 
-const POSITION = (index: number) => (index === 0 ? 'Couverture' : index === SLOT_COUNT - 1 ? 'Dos' : `Page ${index + 1}`)
+function position(index: number, t: Translate): string {
+  if (index === 0) return t({ fr: 'Couverture', en: 'Front cover' })
+  if (index === SLOT_COUNT - 1) return t({ fr: 'Dos', en: 'Back cover' })
+  return `Page ${index + 1}`
+}
 
 export function Editor({ slot, index, week, ink, onEdit, onMove }: Props) {
+  const t = useT()
   const page = findPage(slot.page)
   if (!page) return null
-  const values = resolveValues(page, slot.values)
+  const values = resolveValues(page, slot.values, t)
   return (
     <aside class="editor">
-      <p class="position">{POSITION(index)}</p>
-      <h2>{page.name}</h2>
-      <p class="hint">{page.summary}</p>
+      <p class="position">{position(index, t)}</p>
+      <h2>{t(page.name)}</h2>
+      <p class="hint">{t(page.summary)}</p>
       <div class="paper large">
         <PagePreview slot={slot} week={week} ink={ink} />
       </div>
@@ -38,10 +44,10 @@ export function Editor({ slot, index, week, ink, onEdit, onMove }: Props) {
       ))}
       <div class="move">
         <button type="button" class="secondary" disabled={index === 0} onClick={() => onMove(-1)}>
-          Avancer d’une page
+          {t({ fr: 'Avancer d’une page', en: 'Move one page earlier' })}
         </button>
         <button type="button" class="secondary" disabled={index === SLOT_COUNT - 1} onClick={() => onMove(1)}>
-          Reculer d’une page
+          {t({ fr: 'Reculer d’une page', en: 'Move one page later' })}
         </button>
       </div>
     </aside>
@@ -49,14 +55,15 @@ export function Editor({ slot, index, week, ink, onEdit, onMove }: Props) {
 }
 
 function FieldInput({ field, value, onChange }: { field: Field; value: string; onChange: (value: string) => void }) {
+  const t = useT()
   if (field.kind === 'choice') {
     return (
       <label class="field">
-        <span>{field.label}</span>
+        <span>{t(field.label)}</span>
         <select value={value} onChange={(e) => onChange(e.currentTarget.value)}>
           {field.options.map((o) => (
             <option key={o.value} value={o.value}>
-              {o.label}
+              {t(o.label)}
             </option>
           ))}
         </select>
@@ -67,11 +74,14 @@ function FieldInput({ field, value, onChange }: { field: Field; value: string; o
     const extra = toList(value).length - field.max
     return (
       <label class="field">
-        <span>{field.label}</span>
-        <textarea rows={Math.min(field.max, 6)} value={value} placeholder={field.placeholder} onInput={(e) => onChange(e.currentTarget.value)} />
+        <span>{t(field.label)}</span>
+        <textarea rows={Math.min(field.max, 6)} value={value} placeholder={field.placeholder && t(field.placeholder)} onInput={(e) => onChange(e.currentTarget.value)} />
         {extra > 0 && (
           <span class="warning">
-            La page a {field.max} lignes : {extra === 1 ? 'la dernière ne sera pas imprimée' : `les ${extra} dernières ne seront pas imprimées`}.
+            {t({
+              fr: `La page a ${field.max} lignes : ${extra === 1 ? 'la dernière ne sera pas imprimée' : `les ${extra} dernières ne seront pas imprimées`}.`,
+              en: `This page has ${field.max} lines: the last ${extra === 1 ? 'one' : extra} will not be printed.`,
+            })}
           </span>
         )}
       </label>
@@ -79,8 +89,8 @@ function FieldInput({ field, value, onChange }: { field: Field; value: string; o
   }
   return (
     <label class="field">
-      <span>{field.label}</span>
-      <input type="text" value={value} placeholder={field.placeholder} onInput={(e) => onChange(e.currentTarget.value)} />
+      <span>{t(field.label)}</span>
+      <input type="text" value={value} placeholder={field.placeholder && t(field.placeholder)} onInput={(e) => onChange(e.currentTarget.value)} />
     </label>
   )
 }

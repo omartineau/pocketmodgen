@@ -4,26 +4,26 @@ import { dayInitial, dayNumber, weekRange } from '../week'
 
 export default definePage({
   id: 'couverture',
-  name: 'Couverture semaine',
-  category: 'Couvertures',
-  summary: 'Le numéro de la semaine en grand, ses dates et ton intention.',
+  name: { fr: 'Couverture semaine', en: 'Weekly cover' },
+  category: 'covers',
+  summary: { fr: 'Le numéro de la semaine en grand, ses dates et ton intention.', en: 'A big week number, the dates and your intention.' },
   order: 1,
   fields: [
-    { key: 'intention', label: 'Intention de la semaine', kind: 'text', placeholder: 'Laisse vide pour l’écrire à la main' },
-    { key: 'nom', label: 'Nom', kind: 'text', placeholder: 'Facultatif' },
+    { key: 'intention', label: { fr: 'Intention de la semaine', en: 'Intention for the week' }, kind: 'text', placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
+    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
-  Page({ week, values }) {
+  Page({ week, values, t, lang }) {
     const cell = WIDTH / 7
     return (
       <>
         <Text x={LEFT} y={14} size={6} font="display">
-          Semaine
+          {t({ fr: 'Semaine', en: 'Week' })}
         </Text>
         <Text x={LEFT - 2} y={51} size={48} font="display">
           {week.number}
         </Text>
         <Text x={LEFT} y={59.5} size={3.3} font="bold" width={WIDTH}>
-          {weekRange(week)}
+          {weekRange(week, lang)}
         </Text>
         <Rule y={64} weight={0.55} tone="full" />
         {week.days.map((day, i) => {
@@ -31,7 +31,7 @@ export default definePage({
           return (
             <g key={i}>
               <Text x={x} y={68.8} size={2.4} anchor="middle">
-                {dayInitial(day)}
+                {dayInitial(day, lang)}
               </Text>
               <Circle x={x} y={73.6} r={3.1} />
               <Text x={x} y={74.6} size={2.9} font="bold" anchor="middle">
@@ -47,7 +47,7 @@ export default definePage({
         ) : (
           <>
             <Text x={LEFT} y={84} size={2.9} font="bold">
-              Cette semaine, je veux…
+              {t({ fr: 'Cette semaine, je veux…', en: 'This week, I want to…' })}
             </Text>
             <Rule y={91} />
           </>

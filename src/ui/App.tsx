@@ -1,27 +1,50 @@
-import { useState } from 'preact/hooks'
+import { useLayoutEffect, useState } from 'preact/hooks'
 import { replaceSlot, slotsOf, swapSlots, type Booklet, type Slot } from '../booklet'
 import type { Goal } from '../goals'
+import { LangContext, useLangSetting, type Localized } from '../i18n'
 import type { InkId } from '../ink'
 import { buildPdf, download } from '../pdf'
 import { Sheet } from '../Sheet'
 import { shareUrl, useBooklet } from '../store'
-import { defaultWeek, shiftWeek } from '../week'
+import { defaultWeek, shiftWeek, weekTag } from '../week'
 import { Board } from './Board'
 import { Editor } from './Editor'
 import { FoldingSteps } from './FoldingSteps'
 import { Header } from './Header'
 import { Library } from './Library'
+import { OwnVersion } from './OwnVersion'
 
 const PRINT_SHEET_ID = 'print-sheet'
 
+const TITLE = { fr: 'Pocketmod de la semaine', en: 'Pocketmod of the week' }
+
+const MESSAGES = {
+  fromLink: {
+    fr: 'Livret ouvert depuis un lien. « Annuler » ramène celui que tu avais avant.',
+    en: 'Booklet opened from a link. “Undo” brings back the one you had before.',
+  },
+  pdfFailed: {
+    fr: 'Le PDF n’a pas pu être créé. Utilise « Imprimer », puis « Enregistrer au format PDF ».',
+    en: 'The PDF could not be created. Use “Print”, then “Save as PDF”.',
+  },
+  linkCopied: {
+    fr: 'Lien copié. Il contient les pages choisies et les textes saisis.',
+    en: 'Link copied. It holds the pages you chose and the text you typed.',
+  },
+} satisfies Record<string, Localized>
+
 export function App() {
+  const [lang, setLang] = useLangSetting()
   const { booklet, change, undo, canUndo, fromLink } = useBooklet()
   const [week, setWeek] = useState(() => defaultWeek(new Date()))
   const [selected, setSelected] = useState(1)
-  const [message, setMessage] = useState(
-    fromLink ? 'Livret ouvert depuis un lien. « Annuler » ramène celui que tu avais avant.' : '',
-  )
+  const [message, setMessage] = useState<keyof typeof MESSAGES | null>(fromLink ? 'fromLink' : null)
   const [busy, setBusy] = useState(false)
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang
+    document.title = TITLE[lang]
+  }, [lang])
 
   const set = (patch: Partial<Booklet>) => change((b) => ({ ...b, ...patch }))
   const pickGoal = (goal: Goal) => set({ goal: goal.id, slots: slotsOf(goal) })
@@ -38,14 +61,14 @@ export function App() {
 
   async function savePdf() {
     setBusy(true)
-    setMessage('')
-    const name = `pocketmod-${week.year}-S${String(week.number).padStart(2, '0')}`
+    setMessage(null)
+    const name = `pocketmod-${week.year}-${weekTag(week, lang, 2)}`
     try {
       const sheet = document.getElementById(PRINT_SHEET_ID) as unknown as SVGElement
       download(await buildPdf(sheet, name), `${name}.pdf`)
     } catch (error) {
       console.error(error)
-      setMessage('Le PDF n’a pas pu être créé. Utilise « Imprimer », puis « Enregistrer au format PDF ».')
+      setMessage('pdfFailed')
     } finally {
       setBusy(false)
     }
@@ -55,15 +78,15 @@ export function App() {
     const url = shareUrl(booklet)
     try {
       await navigator.clipboard.writeText(url)
-      setMessage('Lien copié. Il contient les pages choisies et les textes saisis.')
+      setMessage('linkCopied')
     } catch {
       // Presse-papiers indisponible, par exemple hors HTTPS.
-      window.prompt('Copie ce lien :', url)
+      window.prompt(lang === 'fr' ? 'Copie ce lien :' : 'Copy this link:', url)
     }
   }
 
   return (
-    <>
+    <LangContext.Provider value={lang}>
       <div class="app">
         <Header
           week={week}
@@ -73,17 +96,18 @@ export function App() {
           canUndo={canUndo}
           onUndo={() => {
             undo()
-            setMessage('')
+            setMessage(null)
           }}
           onShare={share}
           onPdf={savePdf}
           busy={busy}
           onPrint={() => window.print()}
+          onLang={setLang}
         />
         <p class="message" role="status" hidden={!message}>
-          {message}
-          <button type="button" class="link" onClick={() => setMessage('')}>
-            Fermer
+          {message && MESSAGES[message][lang]}
+          <button type="button" class="link" onClick={() => setMessage(null)}>
+            {lang === 'fr' ? 'Fermer' : 'Close'}
           </button>
         </p>
         <main class="layout">
@@ -99,6 +123,7 @@ export function App() {
               onMarks={(marks) => set({ marks })}
             />
             <FoldingSteps />
+            <OwnVersion />
           </div>
           <Editor
             key={`${selected}:${booklet.slots[selected].page}`}
@@ -114,6 +139,6 @@ export function App() {
       <div class="print-only" aria-hidden="true">
         <Sheet id={PRINT_SHEET_ID} slots={booklet.slots} week={week} ink={booklet.ink} marks={booklet.marks} />
       </div>
-    </>
+    </LangContext.Provider>
   )
 }

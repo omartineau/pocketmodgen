@@ -3,15 +3,15 @@ import { BOTTOM, Checkbox, Heading, Label, LEFT, Paragraph, RIGHT, Rule, Text } 
 
 export default definePage({
   id: 'objectifs',
-  name: '3 objectifs',
-  category: 'Objectifs',
-  summary: 'Trois résultats à atteindre, chacun avec son premier pas.',
+  name: { fr: '3 objectifs', en: '3 goals' },
+  category: 'goals',
+  summary: { fr: 'Trois résultats à atteindre, chacun avec son premier pas.', en: 'Three results to reach, each with a first step.' },
   order: 1,
   fields: [
-    { key: 'titre', label: 'Titre', kind: 'text', default: 'Mes 3 objectifs' },
-    { key: 'objectifs', label: 'Objectifs (un par ligne)', kind: 'list', max: 3, placeholder: 'Laisse vide pour les écrire à la main' },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mes 3 objectifs', en: 'My 3 goals' } },
+    { key: 'objectifs', label: { fr: 'Objectifs (un par ligne)', en: 'Goals (one per line)' }, kind: 'list', max: 3, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
   ],
-  Page({ week, values }) {
+  Page({ week, values, t }) {
     const goals = toList(values.objectifs)
     const x = LEFT + 11
     return (
@@ -32,7 +32,7 @@ export default definePage({
               <Rule y={y + 7} x1={x} />
               <Rule y={y + 13.6} x1={x} />
               <Label x={x} y={y + 18.4} size={2.6}>
-                Premier pas
+                {t({ fr: 'Premier pas', en: 'First step' })}
               </Label>
               <Checkbox x={LEFT + 1} y={y + 24.6} size={4} />
               <Rule y={y + 24.6} x1={x} />

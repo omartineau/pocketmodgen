@@ -7,13 +7,13 @@ const STEP = (BOTTOM - FROM) / 12
 
 export default definePage({
   id: 'courses',
-  name: 'Liste sur deux colonnes',
-  category: 'Quotidien',
-  summary: 'Pour les courses ou la valise : 26 cases courtes.',
+  name: { fr: 'Liste sur deux colonnes', en: 'Two-column list' },
+  category: 'daily',
+  summary: { fr: 'Pour les courses ou la valise : 26 cases courtes.', en: 'For shopping or packing: 26 short boxes.' },
   order: 2,
   fields: [
-    { key: 'titre', label: 'Titre', kind: 'text', default: 'Courses' },
-    { key: 'elements', label: 'Éléments (un par ligne)', kind: 'list', max: 26, placeholder: 'Facultatif' },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Courses', en: 'Shopping' } },
+    { key: 'elements', label: { fr: 'Éléments (un par ligne)', en: 'Items (one per line)' }, kind: 'list', max: 26, placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
   Page({ week, values }) {
     const items = toList(values.elements)

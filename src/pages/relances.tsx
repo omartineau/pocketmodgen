@@ -3,22 +3,22 @@ import { BOTTOM, Checkbox, Heading, Label, LEFT, RIGHT, Rule, steps, Text } from
 
 export default definePage({
   id: 'relances',
-  name: 'Personnes à contacter',
-  category: 'Quotidien',
-  summary: 'Qui appeler, à qui écrire, qui relancer, et à quel sujet.',
+  name: { fr: 'Personnes à contacter', en: 'People to contact' },
+  category: 'daily',
+  summary: { fr: 'Qui appeler, à qui écrire, qui relancer, et à quel sujet.', en: 'Who to call, write to or follow up with, and about what.' },
   order: 3,
-  fields: [{ key: 'personnes', label: 'Personnes (une par ligne)', kind: 'list', max: 11, placeholder: 'Facultatif' }],
-  Page({ week, values }) {
+  fields: [{ key: 'personnes', label: { fr: 'Personnes (une par ligne)', en: 'People (one per line)' }, kind: 'list', max: 11, placeholder: { fr: 'Facultatif', en: 'Optional' } }],
+  Page({ week, values, t }) {
     const people = toList(values.personnes)
     const subject = LEFT + 30
     return (
       <>
-        <Heading week={week}>À contacter</Heading>
+        <Heading week={week}>{t({ fr: 'À contacter', en: 'Get in touch' })}</Heading>
         <Label x={LEFT + 5} y={19.8}>
-          Qui
+          {t({ fr: 'Qui', en: 'Who' })}
         </Label>
         <Label x={subject} y={19.8}>
-          Au sujet de
+          {t({ fr: 'Au sujet de', en: 'About' })}
         </Label>
         {steps(28, BOTTOM, 7.1).map((y, i) => (
           <g key={i}>

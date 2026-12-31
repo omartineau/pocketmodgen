@@ -4,16 +4,16 @@ import { weekRange } from '../week'
 
 export default definePage({
   id: 'couverture-titre',
-  name: 'Couverture titre',
-  category: 'Couvertures',
-  summary: 'Un titre libre, pour un projet, un voyage ou un carnet.',
+  name: { fr: 'Couverture titre', en: 'Title cover' },
+  category: 'covers',
+  summary: { fr: 'Un titre libre, pour un projet, un voyage ou un carnet.', en: 'Your own title, for a project, a trip or a notebook.' },
   order: 2,
   fields: [
-    { key: 'titre', label: 'Titre', kind: 'text', default: 'Mon carnet' },
-    { key: 'sousTitre', label: 'Sous-titre', kind: 'text', placeholder: 'Facultatif' },
-    { key: 'nom', label: 'Nom', kind: 'text', placeholder: 'Facultatif' },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mon carnet', en: 'My notebook' } },
+    { key: 'sousTitre', label: { fr: 'Sous-titre', en: 'Subtitle' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
+    { key: 'nom', label: { fr: 'Nom', en: 'Name' }, kind: 'text', placeholder: { fr: 'Facultatif', en: 'Optional' } },
   ],
-  Page({ week, values }) {
+  Page({ week, values, t, lang }) {
     return (
       <>
         <Box x={LEFT} y={TOP} width={WIDTH} height={BOTTOM - TOP} radius={2.4} />
@@ -25,10 +25,10 @@ export default definePage({
         </Paragraph>
         <Rule y={84} x1={LEFT + 5} x2={RIGHT - 5} weight={0.55} tone="full" />
         <Text x={LEFT + 5} y={89} size={2.9} font="bold" width={WIDTH - 10}>
-          {`Semaine ${week.number}`}
+          {t({ fr: `Semaine ${week.number}`, en: `Week ${week.number}` })}
         </Text>
         <Text x={LEFT + 5} y={93.4} size={2.7} width={WIDTH - 10}>
-          {values.nom || weekRange(week)}
+          {values.nom || weekRange(week, lang)}
         </Text>
       </>
     )

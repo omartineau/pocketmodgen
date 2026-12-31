@@ -3,13 +3,13 @@ import { Checklist, Heading } from '../kit'
 
 export default definePage({
   id: 'taches',
-  name: 'Liste à cocher',
-  category: 'Planning',
-  summary: 'Douze lignes à cocher, avec le titre de ton choix.',
+  name: { fr: 'Liste à cocher', en: 'Checklist' },
+  category: 'planning',
+  summary: { fr: 'Douze lignes à cocher, avec le titre de ton choix.', en: 'Twelve lines to tick, under a title of your choice.' },
   order: 4,
   fields: [
-    { key: 'titre', label: 'Titre', kind: 'text', default: 'À faire' },
-    { key: 'elements', label: 'Éléments (un par ligne)', kind: 'list', max: 12, placeholder: 'Laisse vide pour les écrire à la main' },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'À faire', en: 'To do' } },
+    { key: 'elements', label: { fr: 'Éléments (un par ligne)', en: 'Items (one per line)' }, kind: 'list', max: 12, placeholder: { fr: 'Laisse vide pour les écrire à la main', en: 'Leave empty to write them by hand' } },
   ],
   Page({ week, values }) {
     return (

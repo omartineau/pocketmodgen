@@ -3,11 +3,11 @@ import { CENTER, Column, Heading, Rule, steps } from '../kit'
 
 export default definePage({
   id: 'notes-carreaux',
-  name: 'Notes à carreaux',
-  category: 'Notes',
-  summary: 'Un quadrillage de 5 mm, pratique pour les schémas et les tableaux.',
+  name: { fr: 'Notes à carreaux', en: 'Squared notes' },
+  category: 'notes',
+  summary: { fr: 'Un quadrillage de 5 mm, pratique pour les schémas et les tableaux.', en: 'A 5 mm grid, handy for diagrams and tables.' },
   order: 3,
-  fields: [{ key: 'titre', label: 'Titre', kind: 'text', placeholder: 'Sans titre' }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', placeholder: { fr: 'Sans titre', en: 'No title' } }],
   Page({ week, values }) {
     const top = values.titre ? 18.5 : 8.5
     return (

@@ -1,13 +1,14 @@
 import { createContext } from 'preact'
 import { useContext } from 'preact/hooks'
+import type { Localized } from './i18n'
 
 /** Les encres du stylo quatre couleurs. Une seule encre par livret. */
 export const INKS = {
-  noir: { label: 'Noir', color: '#1d1d21' },
-  bleu: { label: 'Bleu', color: '#1c3f9e' },
-  rouge: { label: 'Rouge', color: '#b51f2e' },
-  vert: { label: 'Vert', color: '#0b6b3a' },
-} as const
+  noir: { label: { fr: 'Noir', en: 'Black' }, color: '#1d1d21' },
+  bleu: { label: { fr: 'Bleu', en: 'Blue' }, color: '#1c3f9e' },
+  rouge: { label: { fr: 'Rouge', en: 'Red' }, color: '#b51f2e' },
+  vert: { label: { fr: 'Vert', en: 'Green' }, color: '#0b6b3a' },
+} as const satisfies Record<string, { label: Localized; color: string }>
 
 export type InkId = keyof typeof INKS
 

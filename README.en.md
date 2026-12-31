@@ -1,0 +1,94 @@
+# pocketmodgen
+
+Build an 8-page pocket booklet, print it on **a single A4 sheet**, fold it and slip it into your pocket. One booklet a week, with the right dates already on it.
+
+**[Open the tool](https://omartineau.github.io/pocketmodgen/)** · [Lire en français](README.md)
+
+![The tool: goals and catalog on the left, booklet in the middle, page settings on the right](docs/preview.png)
+
+## How to use it
+
+1. Pick your goal: it fills the booklet with eight matching pages.
+2. Swap the pages you don't want for others from the catalog, and reorder them by drag and drop.
+3. Fill in what you already know (goals, habits, tasks) or leave it empty to write by hand.
+4. Print in A4 landscape, at 100%, on one side only, or download the PDF.
+5. Fold and cut by following the five steps shown under the booklet.
+
+Next week, open the tool again: your booklet is still there and the dates are up to date.
+
+The interface and the pages come in French and English. The tool follows your browser's language; the button at the top right switches it, and your choice is remembered.
+
+## Everything stays in your browser
+
+There is no server, no account and no analytics. The booklet is saved in your browser's local storage and the PDF is made on your machine. "Copy link" puts the whole booklet, including your text, in the address fragment, which browsers do not send to the server: anyone who receives the link can read that text.
+
+## The layout
+
+```
+┌─────┬─────┬─────┬─────┐
+│  8  │  1  │  2  │  3  │   upright
+├─────┼─ ─ ─┴─ ─ ─┼─────┤   ─ ─ : the cut
+│  7  │  6  │  5  │  4  │   upside down
+└─────┴─────┴─────┴─────┘
+```
+
+Page 1 is the front cover, page 8 the back cover. Each page measures 74.25 × 105 mm.
+
+## Make your own version
+
+The code is under the MIT license: [fork the project](https://github.com/omartineau/pocketmodgen/fork), adapt it and publish it wherever you like. In your fork, turn on GitHub Pages (Settings → Pages → Source: GitHub Actions) and your site goes live on every push to `main`. Remember to change the repository address in `src/ui/OwnVersion.tsx`.
+
+Could a page or a fix help others? Open a pull request.
+
+## Add a page to the catalog
+
+A page is one file in `src/pages/`. It is picked up automatically, with no list to maintain.
+
+```tsx
+import { definePage } from '../page'
+import { BOTTOM, Heading, Label, LEFT, Rules } from '../kit'
+
+export default definePage({
+  id: 'idees',              // stable: it is part of shared links
+  name: { fr: 'Idées', en: 'Ideas' },
+  category: 'notes',
+  summary: { fr: 'Pour ne rien laisser filer.', en: 'So nothing slips away.' },
+  order: 6,
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Idées', en: 'Ideas' } }],
+  Page({ week, values, t }) {
+    return (
+      <>
+        <Heading week={week}>{values.titre}</Heading>
+        <Label x={LEFT} y={20}>{t({ fr: 'À creuser', en: 'To explore' })}</Label>
+        <Rules from={27} to={BOTTOM} />
+      </>
+    )
+  },
+})
+```
+
+- Every text exists in French and English: the build fails if one is missing.
+- The unit is the millimeter, the origin the top left corner of the page.
+- Stay within `LEFT`, `RIGHT`, `TOP` and `BOTTOM`: home printers leave a blank edge.
+- Draw with the building blocks in `src/kit.tsx` and SVG attributes, without CSS classes. The same drawing is used on screen, in print and in the PDF.
+
+To suggest a new goal, add an entry to `src/goals.ts`.
+
+## Development
+
+Node 22 or later.
+
+```bash
+npm install
+npm run dev      # local server
+npm test         # weeks, layout, booklets, links and languages
+npm run build    # static site in dist/
+```
+
+Every push to `main` runs the tests, then publishes the site to GitHub Pages.
+
+## License
+
+Code under the [MIT](LICENSE) license. The [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans) fonts are under the SIL Open Font License (texts in `src/fonts/`).
+
+The idea of a booklet folded from one sheet comes from [PocketMod](https://pocketmod.com). This project is not affiliated with it.

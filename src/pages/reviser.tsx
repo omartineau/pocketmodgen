@@ -1,16 +1,16 @@
 import { definePage } from '../page'
 import { BOTTOM, Checkbox, Heading, Label, LEFT, RIGHT, Rule, Text } from '../kit'
 
-const REVIEWS = ['J+1', 'J+3', 'J+7']
+const REVIEWS = [1, 3, 7]
 
 export default definePage({
   id: 'reviser',
-  name: 'Questions-réponses',
-  category: 'Notes',
-  summary: 'Quatre notions à retenir, à relire après 1, 3 et 7 jours.',
+  name: { fr: 'Questions-réponses', en: 'Questions and answers' },
+  category: 'notes',
+  summary: { fr: 'Quatre notions à retenir, à relire après 1, 3 et 7 jours.', en: 'Four ideas to remember, reviewed after 1, 3 and 7 days.' },
   order: 5,
-  fields: [{ key: 'titre', label: 'Titre', kind: 'text', default: 'À retenir' }],
-  Page({ week, values }) {
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'À retenir', en: 'To remember' } }],
+  Page({ week, values, t }) {
     const top = 16
     const height = (BOTTOM - top) / 4
     return (
@@ -25,13 +25,13 @@ export default definePage({
               </Text>
               <Rule y={y + 7} x1={LEFT + 5} />
               <Rule y={y + 13.2} x1={LEFT + 5} />
-              {REVIEWS.map((label, n) => {
+              {REVIEWS.map((days, n) => {
                 const x = RIGHT - 34 + n * 12
                 return (
-                  <g key={label}>
+                  <g key={days}>
                     <Checkbox x={x} y={y + 18.9} size={2.8} />
                     <Label x={x + 3.8} y={y + 17.8} size={2.3}>
-                      {label}
+                      {t({ fr: `J+${days}`, en: `+${days} d` })}
                     </Label>
                   </g>
                 )

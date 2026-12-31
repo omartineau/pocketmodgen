@@ -1,6 +1,7 @@
 import { memo } from 'preact/compat'
 import type { Slot } from './booklet'
 import { findPage } from './catalog'
+import { useLang, useT } from './i18n'
 import { PAGE, PLACEMENTS, placementTransform, SHEET } from './imposition'
 import { InkContext, inkTones, type InkId } from './ink'
 import { resolveValues } from './page'
@@ -14,11 +15,13 @@ interface PageProps {
 
 /** Contenu d'une page, sans cadre ni fond : utilisable à l'écran comme sur la feuille. */
 function PageContent({ slot, week, ink }: PageProps) {
+  const lang = useLang()
+  const t = useT()
   const page = findPage(slot.page)
   if (!page) return null
   return (
     <InkContext.Provider value={inkTones(ink)}>
-      <page.Page week={week} values={resolveValues(page, slot.values)} />
+      <page.Page week={week} values={resolveValues(page, slot.values, t)} lang={lang} t={t} />
     </InkContext.Provider>
   )
 }
@@ -32,7 +35,7 @@ export const PagePreview = memo((props: PageProps) => (
 
 /** La feuille A4 complète, telle qu'elle sort de l'imprimante. */
 export const Sheet = memo(({ slots, week, ink, marks, id }: { slots: Slot[]; week: Week; ink: InkId; marks: boolean; id?: string }) => (
-  <svg id={id} class="sheet" viewBox={`0 0 ${SHEET.width} ${SHEET.height}`} role="img" aria-label="Feuille A4 avec les huit pages en place">
+  <svg id={id} class="sheet" viewBox={`0 0 ${SHEET.width} ${SHEET.height}`} role="img" aria-label={useT()({ fr: 'Feuille A4 avec les huit pages en place', en: 'A4 sheet with all eight pages in place' })}>
     {PLACEMENTS.map((placement) => (
       <g key={placement.page} transform={placementTransform(placement)}>
         <PageContent slot={slots[placement.page - 1]} week={week} ink={ink} />

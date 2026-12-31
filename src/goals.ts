@@ -1,9 +1,10 @@
+import type { Localized } from './i18n'
 import type { Values } from './page'
 
 export interface Goal {
   id: string
-  name: string
-  summary: string
+  name: Localized
+  summary: Localized
   /** Les huit pages du livret, de la couverture au dos. */
   pages: (string | [id: string, values: Values])[]
   /** Autres pages à mettre en avant dans le catalogue pour cet objectif. */
@@ -13,15 +14,15 @@ export interface Goal {
 export const GOALS: Goal[] = [
   {
     id: 'semaine',
-    name: 'Piloter ma semaine',
-    summary: 'Trois objectifs, un planning, des habitudes et un bilan.',
+    name: { fr: 'Piloter ma semaine', en: 'Run my week' },
+    summary: { fr: 'Trois objectifs, un planning, des habitudes et un bilan.', en: 'Three goals, a plan, habits and a review.' },
     pages: ['couverture', 'objectifs', 'semaine', 'taches', 'habitudes', 'notes-lignes', 'bilan', 'calendrier'],
     suggestions: ['rendez-vous', 'matrice', 'jours', 'dos'],
   },
   {
     id: 'agenda',
-    name: 'Planifier chaque jour',
-    summary: 'Un vrai agenda, avec de la place pour les sept jours.',
+    name: { fr: 'Planifier chaque jour', en: 'Plan every day' },
+    summary: { fr: 'Un vrai agenda, avec de la place pour les sept jours.', en: 'A real planner, with room for all seven days.' },
     pages: [
       'couverture',
       'objectifs',
@@ -36,10 +37,10 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'projet',
-    name: 'Avancer sur un projet',
-    summary: 'Un seul cap, les prochaines actions et du temps protégé.',
+    name: { fr: 'Avancer sur un projet', en: 'Move a project forward' },
+    summary: { fr: 'Un seul cap, les prochaines actions et du temps protégé.', en: 'One direction, the next actions and protected time.' },
     pages: [
-      ['couverture-titre', { titre: 'Mon projet' }],
+      ['couverture-titre', { titre: { fr: 'Mon projet', en: 'My project' } }],
       'objectif-unique',
       'projet',
       'concentration',
@@ -52,11 +53,11 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'habitudes',
-    name: 'Installer des habitudes',
-    summary: 'Suivre chaque jour, comprendre ce qui aide, ajuster.',
+    name: { fr: 'Installer des habitudes', en: 'Build habits' },
+    summary: { fr: 'Suivre chaque jour, comprendre ce qui aide, ajuster.', en: 'Track each day, see what helps, adjust.' },
     pages: [
       'couverture',
-      ['objectif-unique', { titre: 'Mon cap' }],
+      ['objectif-unique', { titre: { fr: 'Mon cap', en: 'My direction' } }],
       'habitudes',
       'humeur',
       'bons-moments',
@@ -68,28 +69,28 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'forme',
-    name: 'Bouger et récupérer',
-    summary: 'Séances, sommeil, menus et énergie sur la semaine.',
+    name: { fr: 'Bouger et récupérer', en: 'Move and recover' },
+    summary: { fr: 'Séances, sommeil, menus et énergie sur la semaine.', en: 'Workouts, sleep, meals and energy over the week.' },
     pages: ['couverture', 'objectifs', 'seances', 'sante', 'repas', 'courses', 'humeur', 'bilan'],
     suggestions: ['habitudes', 'bons-moments', 'dos'],
   },
   {
     id: 'reunions',
-    name: 'Suivre mes réunions',
-    summary: 'Rendez-vous, comptes rendus et personnes à relancer.',
+    name: { fr: 'Suivre mes réunions', en: 'Track my meetings' },
+    summary: { fr: 'Rendez-vous, comptes rendus et personnes à relancer.', en: 'Appointments, meeting notes and people to follow up with.' },
     pages: ['couverture', 'rendez-vous', 'relances', 'reunion', 'reunion', 'reunion', 'taches', 'calendrier'],
     suggestions: ['matrice', 'projet', 'notes-lignes', 'dos'],
   },
   {
     id: 'maison',
-    name: 'Organiser la maison',
-    summary: 'Menus, courses, tâches, dépenses et appels à passer.',
+    name: { fr: 'Organiser la maison', en: 'Run the household' },
+    summary: { fr: 'Menus, courses, tâches, dépenses et appels à passer.', en: 'Meals, shopping, chores, expenses and calls to make.' },
     pages: [
       'couverture',
       'semaine',
       'repas',
       'courses',
-      ['taches', { titre: 'À la maison' }],
+      ['taches', { titre: { fr: 'À la maison', en: 'Around the house' } }],
       'depenses',
       'relances',
       'calendrier',
@@ -98,15 +99,15 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'etudes',
-    name: 'Réviser et apprendre',
-    summary: 'Des blocs de travail et des notions à relire.',
+    name: { fr: 'Réviser et apprendre', en: 'Study and learn' },
+    summary: { fr: 'Des blocs de travail et des notions à relire.', en: 'Focused work blocks and ideas to review.' },
     pages: ['couverture', 'objectifs', 'concentration', 'semaine', 'reviser', 'reviser', 'bilan', 'calendrier'],
     suggestions: ['notes-carreaux', 'notes-lignes', 'taches', 'a-decouvrir'],
   },
   {
     id: 'carnet',
-    name: 'Prendre des notes',
-    summary: 'Un carnet presque vide, avec trois trames différentes.',
+    name: { fr: 'Prendre des notes', en: 'Take notes' },
+    summary: { fr: 'Un carnet presque vide, avec trois trames différentes.', en: 'A nearly blank notebook with three kinds of paper.' },
     pages: [
       'couverture-titre',
       'notes-lignes',

@@ -3,21 +3,21 @@ import { BOTTOM, Circle, Heading, Label, LEFT, RIGHT, Rule } from '../kit'
 
 export default definePage({
   id: 'concentration',
-  name: 'Blocs de concentration',
-  category: 'Suivi',
-  summary: 'Une pastille par bloc de 25 minutes, tâche par tâche.',
+  name: { fr: 'Blocs de concentration', en: 'Focus blocks' },
+  category: 'tracking',
+  summary: { fr: 'Une pastille par bloc de 25 minutes, tâche par tâche.', en: 'One circle per 25-minute block, task by task.' },
   order: 5,
-  Page({ week }) {
+  Page({ week, t }) {
     const rows = 7
     const step = (BOTTOM - 21) / rows
     return (
       <>
-        <Heading week={week}>Concentration</Heading>
+        <Heading week={week}>{t({ fr: 'Concentration', en: 'Focus' })}</Heading>
         <Label x={LEFT} y={19.8} size={2.4}>
-          Tâche
+          {t({ fr: 'Tâche', en: 'Task' })}
         </Label>
         <Label x={RIGHT} y={19.8} size={2.4} anchor="end">
-          1 rond = 25 min
+          {t({ fr: '1 rond = 25 min', en: '1 circle = 25 min' })}
         </Label>
         {Array.from({ length: rows }, (_, i) => {
           const y = 21 + (i + 1) * step

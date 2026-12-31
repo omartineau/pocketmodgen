@@ -1,30 +1,45 @@
 import type { ComponentType } from 'preact'
+import type { Lang, Localized, Translate } from './i18n'
 import type { Week } from './week'
 
-export const CATEGORIES = ['Couvertures', 'Objectifs', 'Planning', 'Suivi', 'Notes', 'Quotidien', 'Bilan'] as const
-export type Category = (typeof CATEGORIES)[number]
+/** Dans l'ordre d'affichage du catalogue. */
+export const CATEGORIES = {
+  covers: { fr: 'Couvertures', en: 'Covers' },
+  goals: { fr: 'Objectifs', en: 'Goals' },
+  planning: { fr: 'Planning', en: 'Planning' },
+  tracking: { fr: 'Suivi', en: 'Tracking' },
+  notes: { fr: 'Notes', en: 'Notes' },
+  daily: { fr: 'Quotidien', en: 'Everyday' },
+  review: { fr: 'Bilan', en: 'Review' },
+} satisfies Record<string, Localized>
+export type Category = keyof typeof CATEGORIES
 
 export type Field =
-  | { key: string; label: string; kind: 'text'; default?: string; placeholder?: string }
+  | { key: string; label: Localized; kind: 'text'; default?: Localized; placeholder?: Localized }
   /** Une valeur par ligne. */
-  | { key: string; label: string; kind: 'list'; default?: string; placeholder?: string; max: number }
-  | { key: string; label: string; kind: 'choice'; default: string; options: { value: string; label: string }[] }
+  | { key: string; label: Localized; kind: 'list'; default?: Localized; placeholder?: Localized; max: number }
+  /** `default` et `value` sont des identifiants, enregistrés tels quels. */
+  | { key: string; label: Localized; kind: 'choice'; default: string; options: { value: string; label: Localized }[] }
 
-export type Values = Record<string, string>
+/** Une chaîne vient de l'utilisateur ; un texte traduit vient d'un objectif et suit la langue. */
+export type Values = Record<string, string | Localized>
 
 export interface PageProps {
   week: Week
-  /** Valeurs des champs, défauts compris. */
-  values: Values
+  /** Valeurs des champs dans la langue courante, défauts compris. */
+  values: Record<string, string>
+  lang: Lang
+  /** Choisit la bonne langue : `t({ fr: 'Bilan', en: 'Review' })`. */
+  t: Translate
 }
 
 export interface PageType {
   /** Identifiant stable : il figure dans les liens partagés. */
   id: string
-  name: string
+  name: Localized
   category: Category
   /** À quoi sert la page, en une phrase. */
-  summary: string
+  summary: Localized
   /** Position dans sa catégorie. */
   order: number
   fields?: Field[]
@@ -34,8 +49,9 @@ export interface PageType {
 /** Aide au typage : `export default definePage({ … })` dans un fichier de `src/pages/`. */
 export const definePage = (page: PageType) => page
 
-export function resolveValues(page: PageType, values: Values): Values {
-  return Object.fromEntries((page.fields ?? []).map((f) => [f.key, values[f.key] ?? f.default ?? '']))
+export function resolveValues(page: PageType, values: Values, t: Translate): Record<string, string> {
+  const text = (value: string | Localized) => (typeof value === 'string' ? value : t(value))
+  return Object.fromEntries((page.fields ?? []).map((f) => [f.key, text(values[f.key] ?? f.default ?? '')]))
 }
 
 /** Lignes non vides d'un champ `list`. */

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { decodeBooklet, defaultBooklet, encodeBooklet, parseBooklet, SLOT_COUNT, slotsOf, swapSlots } from '../src/booklet'
 import { CATALOG, findPage } from '../src/catalog'
 import { GOALS } from '../src/goals'
+import { resolveValues } from '../src/page'
 
 test('chaque page du catalogue a un identifiant unique', () => {
   expect(CATALOG.length).toBeGreaterThan(20)
@@ -29,6 +30,15 @@ test('un lien partagé redonne le même livret, accents compris', () => {
   expect(decodeBooklet(encodeBooklet(booklet))).toEqual(booklet)
 })
 
+test('les textes d’un objectif suivent la langue, ceux de l’utilisateur restent tels quels', () => {
+  const booklet = { ...defaultBooklet(), slots: slotsOf(GOALS.find((g) => g.id === 'projet')!) }
+  const [cover] = decodeBooklet(encodeBooklet(booklet))!.slots
+  const page = findPage(cover.page)!
+  expect(resolveValues(page, cover.values, (text) => text.en).titre).toBe('My project')
+  expect(resolveValues(page, cover.values, (text) => text.fr).titre).toBe('Mon projet')
+  expect(resolveValues(page, { titre: 'Potager' }, (text) => text.en).titre).toBe('Potager')
+})
+
 test('un lien abîmé ou inattendu ne casse rien', () => {
   expect(decodeBooklet('%%%')).toBeNull()
   expect(decodeBooklet('bm9w')).toBeNull()
@@ -38,7 +48,7 @@ test('un lien abîmé ou inattendu ne casse rien', () => {
   const parsed = parseBooklet({
     goal: 'inconnu',
     ink: '__proto__',
-    slots: Array(8).fill({ page: 'taches', values: { titre: 12, elements: 'a', pirate: 'x' } }),
+    slots: Array(8).fill({ page: 'taches', values: { titre: { fr: 'Incomplet' }, elements: 'a', pirate: 'x' } }),
   })!
   expect(parsed).toMatchObject({ goal: null, ink: 'noir', marks: true })
   expect(parsed.slots[0].values).toEqual({ elements: 'a' })

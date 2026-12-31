@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks'
 import type { Booklet } from '../booklet'
 import { CATALOG } from '../catalog'
 import { findGoal, GOALS, type Goal } from '../goals'
+import { useT } from '../i18n'
 import { CATEGORIES, type Category } from '../page'
 import { PagePreview } from '../Sheet'
 import type { Week } from '../week'
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
+  const t = useT()
   const goal = findGoal(booklet.goal)
   const [filter, setFilter] = useState<Filter>(goal ? 'suggested' : 'all')
 
@@ -29,15 +31,15 @@ export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
   }, [filter, goal])
 
   const filters: { id: Filter; label: string }[] = [
-    ...(goal ? [{ id: 'suggested' as const, label: 'Conseillées' }] : []),
-    { id: 'all', label: 'Toutes' },
-    ...CATEGORIES.map((c) => ({ id: c, label: c })),
+    ...(goal ? [{ id: 'suggested' as const, label: t({ fr: 'Conseillées', en: 'Suggested' }) }] : []),
+    { id: 'all', label: t({ fr: 'Toutes', en: 'All' }) },
+    ...(Object.keys(CATEGORIES) as Category[]).map((id) => ({ id, label: t(CATEGORIES[id]) })),
   ]
 
   return (
     <aside class="library">
       <section>
-        <h2>Mon objectif</h2>
+        <h2>{t({ fr: 'Mon objectif', en: 'My goal' })}</h2>
         <div class="goals">
           {GOALS.map((g) => (
             <button
@@ -45,23 +47,28 @@ export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
               type="button"
               class="goal"
               aria-pressed={g.id === booklet.goal}
-              title={g.summary}
+              title={t(g.summary)}
               onClick={() => {
                 onGoal(g)
                 setFilter('suggested')
               }}
             >
-              {g.name}
+              {t(g.name)}
             </button>
           ))}
         </div>
-        {goal && <p class="hint">{goal.summary}</p>}
+        {goal && <p class="hint">{t(goal.summary)}</p>}
       </section>
 
       <section>
-        <h2>Catalogue</h2>
-        <p class="hint">Clique sur une page pour la mettre à la place de la page {selected + 1}, ou glisse-la où tu veux.</p>
-        <div class="filters" role="group" aria-label="Filtrer le catalogue">
+        <h2>{t({ fr: 'Catalogue', en: 'Catalog' })}</h2>
+        <p class="hint">
+          {t({
+            fr: `Clique sur une page pour la mettre à la place de la page ${selected + 1}, ou glisse-la où tu veux.`,
+            en: `Click a page to put it in place of page ${selected + 1}, or drag it wherever you like.`,
+          })}
+        </p>
+        <div class="filters" role="group" aria-label={t({ fr: 'Filtrer le catalogue', en: 'Filter the catalog' })}>
           {filters.map((f) => (
             <button key={f.id} type="button" class="filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
               {f.label}
@@ -75,7 +82,7 @@ export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
                 role="button"
                 tabIndex={0}
                 class="catalog-item"
-                title={page.summary}
+                title={t(page.summary)}
                 draggable
                 onDragStart={(e) => startDrag(e, { page: page.id })}
                 onClick={() => onPage(page.id)}
@@ -86,7 +93,7 @@ export function Library({ booklet, week, selected, onGoal, onPage }: Props) {
                 }}
               >
                 <CatalogPreview id={page.id} week={week} booklet={booklet} />
-                <span>{page.name}</span>
+                <span>{t(page.name)}</span>
               </div>
             </li>
           ))}

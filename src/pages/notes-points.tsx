@@ -4,11 +4,11 @@ import { useInk } from '../ink'
 
 export default definePage({
   id: 'notes-points',
-  name: 'Notes à points',
-  category: 'Notes',
-  summary: 'Une trame de points à 5 mm, pour écrire, dessiner ou tracer.',
+  name: { fr: 'Notes à points', en: 'Dotted notes' },
+  category: 'notes',
+  summary: { fr: 'Une trame de points à 5 mm, pour écrire, dessiner ou tracer.', en: 'A 5 mm dot grid for writing, drawing or sketching.' },
   order: 2,
-  fields: [{ key: 'titre', label: 'Titre', kind: 'text', placeholder: 'Sans titre' }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', placeholder: { fr: 'Sans titre', en: 'No title' } }],
   Page({ week, values }) {
     const ink = useInk()
     return (

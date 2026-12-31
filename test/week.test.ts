@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { dayNumber, defaultWeek, monthGrid, shiftWeek, weekOf, weekRange } from '../src/week'
+import { dayNumber, dayShort, defaultWeek, monthGrid, shiftWeek, weekOf, weekRange, weekTag } from '../src/week'
 
 test('numérote les semaines selon la norme ISO', () => {
   const cases: [Date, number, number][] = [
@@ -29,10 +29,19 @@ test('propose la semaine suivante à partir du vendredi', () => {
 })
 
 test('écrit les dates selon les mois et années couverts', () => {
-  expect(weekRange(weekOf(new Date(2026, 0, 7)))).toBe('5 – 11 janvier 2026')
-  expect(weekRange(weekOf(new Date(2026, 5, 3)))).toBe('1er – 7 juin 2026')
-  expect(weekRange(weekOf(new Date(2026, 2, 31)))).toBe('30 mars – 5 avr. 2026')
-  expect(weekRange(weekOf(new Date(2026, 11, 31)))).toBe('28 déc. 2026 – 3 janv. 2027')
+  expect(weekRange(weekOf(new Date(2026, 0, 7)), 'fr')).toBe('5 – 11 janvier 2026')
+  expect(weekRange(weekOf(new Date(2026, 5, 3)), 'fr')).toBe('1er – 7 juin 2026')
+  expect(weekRange(weekOf(new Date(2026, 2, 31)), 'fr')).toBe('30 mars – 5 avr. 2026')
+  expect(weekRange(weekOf(new Date(2026, 11, 31)), 'fr')).toBe('28 déc. 2026 – 3 janv. 2027')
+})
+
+test('écrit les dates et les jours en anglais', () => {
+  const week = weekOf(new Date(2026, 11, 31))
+  expect(weekRange(week, 'en')).toBe('28 Dec 2026 – 3 Jan 2027')
+  expect(weekRange(weekOf(new Date(2026, 5, 3)), 'en')).toBe('1 – 7 June 2026')
+  expect(week.days.map((d) => dayShort(d, 'en'))).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+  expect(weekTag(week, 'en')).toBe('W53')
+  expect(weekTag(shiftWeek(week, 1), 'fr', 2)).toBe('S01')
 })
 
 test('construit la grille des mois, même au changement d’année', () => {

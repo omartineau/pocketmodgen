@@ -1,27 +1,27 @@
 import { definePage } from '../page'
 import { BOTTOM, Circle, Heading, Label, LEFT, RIGHT, Rule, Text } from '../kit'
-import { dayName } from '../week'
+import { dayShort } from '../week'
 
 export default definePage({
   id: 'sante',
-  name: 'Sommeil, eau, mouvement',
-  category: 'Suivi',
-  summary: 'Heures de sommeil, verres d’eau et minutes d’activité, jour par jour.',
+  name: { fr: 'Sommeil, eau, mouvement', en: 'Sleep, water, movement' },
+  category: 'tracking',
+  summary: { fr: 'Heures de sommeil, verres d’eau et minutes d’activité, jour par jour.', en: 'Hours of sleep, glasses of water and active minutes, day by day.' },
   order: 3,
-  Page({ week }) {
+  Page({ week, t, lang }) {
     const step = (BOTTOM - 21) / 7
     const water = LEFT + 24
     return (
       <>
-        <Heading week={week}>Prendre soin de moi</Heading>
-        <Label x={LEFT + 10} y={19.8} size={2.4}>
-          Sommeil
+        <Heading week={week}>{t({ fr: 'Prendre soin de moi', en: 'Taking care of me' })}</Heading>
+        <Label x={LEFT + 20} y={19.8} size={2.4} anchor="end">
+          {t({ fr: 'Sommeil', en: 'Sleep' })}
         </Label>
         <Label x={water} y={19.8} size={2.4}>
-          Verres d’eau
+          {t({ fr: 'Verres d’eau', en: 'Water' })}
         </Label>
         <Label x={RIGHT} y={19.8} size={2.4} anchor="end">
-          Activité
+          {t({ fr: 'Activité', en: 'Activity' })}
         </Label>
         {week.days.map((day, i) => {
           const y = 21 + (i + 1) * step
@@ -29,7 +29,7 @@ export default definePage({
           return (
             <g key={i}>
               <Label x={LEFT} y={base}>
-                {dayName(day).slice(0, 3)}
+                {dayShort(day, lang)}
               </Label>
               <Text x={LEFT + 20} y={base} size={2.5} anchor="end">
                 h

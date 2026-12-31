@@ -6,29 +6,29 @@ const ROWS = 9
 
 export default definePage({
   id: 'habitudes',
-  name: 'Suivi d’habitudes',
-  category: 'Suivi',
-  summary: 'Jusqu’à neuf habitudes, une pastille à noircir par jour.',
+  name: { fr: 'Suivi d’habitudes', en: 'Habit tracker' },
+  category: 'tracking',
+  summary: { fr: 'Jusqu’à neuf habitudes, une pastille à noircir par jour.', en: 'Up to nine habits, one circle to fill in each day.' },
   order: 1,
   fields: [
     {
       key: 'habitudes',
-      label: 'Habitudes (une par ligne)',
+      label: { fr: 'Habitudes (une par ligne)', en: 'Habits (one per line)' },
       kind: 'list',
       max: ROWS,
-      placeholder: 'Bouger 30 min\nLire 10 pages\nAu lit avant 23 h',
+      placeholder: { fr: 'Bouger 30 min\nLire 10 pages\nAu lit avant 23 h', en: 'Move for 30 min\nRead 10 pages\nIn bed by 11' },
     },
   ],
-  Page({ week, values }) {
+  Page({ week, values, t, lang }) {
     const habits = toList(values.habitudes)
     const start = RIGHT - 7 * 5
     const step = (BOTTOM - 21) / ROWS
     return (
       <>
-        <Heading week={week}>Habitudes</Heading>
+        <Heading week={week}>{t({ fr: 'Habitudes', en: 'Habits' })}</Heading>
         {week.days.map((day, i) => (
           <Label key={i} x={start + 2.5 + i * 5} y={19.8} size={2.5} anchor="middle">
-            {dayInitial(day)}
+            {dayInitial(day, lang)}
           </Label>
         ))}
         {Array.from({ length: ROWS }, (_, row) => {

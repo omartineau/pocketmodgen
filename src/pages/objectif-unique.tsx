@@ -3,30 +3,30 @@ import { Heading, LEFT, Paragraph, Section, WIDTH } from '../kit'
 
 export default definePage({
   id: 'objectif-unique',
-  name: 'Un seul objectif',
-  category: 'Objectifs',
-  summary: 'Le résultat visé, sa raison, l’obstacle probable et la parade.',
+  name: { fr: 'Un seul objectif', en: 'One goal only' },
+  category: 'goals',
+  summary: { fr: 'Le résultat visé, sa raison, l’obstacle probable et la parade.', en: 'The result you want, why, the likely obstacle and your answer to it.' },
   order: 2,
   fields: [
-    { key: 'titre', label: 'Titre', kind: 'text', default: 'Mon objectif' },
-    { key: 'objectif', label: 'Objectif', kind: 'text', placeholder: 'Laisse vide pour l’écrire à la main' },
+    { key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Mon objectif', en: 'My goal' } },
+    { key: 'objectif', label: { fr: 'Objectif', en: 'Goal' }, kind: 'text', placeholder: { fr: 'Laisse vide pour l’écrire à la main', en: 'Leave empty to write it by hand' } },
   ],
-  Page({ week, values }) {
+  Page({ week, values, t }) {
     return (
       <>
         <Heading week={week}>{values.titre}</Heading>
-        <Section y={20} label="D’ici dimanche, je veux" lines={2}>
+        <Section y={20} label={t({ fr: 'D’ici dimanche, je veux', en: 'By Sunday, I want to' })} lines={2}>
           {values.objectif && (
             <Paragraph x={LEFT} y={25.2} size={3.4} font="bold" leading={6.6} width={WIDTH} maxLines={2}>
               {values.objectif}
             </Paragraph>
           )}
         </Section>
-        <Section y={38} label="C’est important parce que" lines={2} />
-        <Section y={56} label="Ce sera réussi quand" lines={1} />
-        <Section y={67.5} label="Ce qui risque de me bloquer" lines={1} />
-        <Section y={79} label="Dans ce cas, je" lines={1} />
-        <Section y={90.5} label="Premier pas, et quand" lines={1} />
+        <Section y={38} label={t({ fr: 'C’est important parce que', en: 'It matters because' })} lines={2} />
+        <Section y={56} label={t({ fr: 'Ce sera réussi quand', en: 'I’ll know it’s done when' })} lines={1} />
+        <Section y={67.5} label={t({ fr: 'Ce qui risque de me bloquer', en: 'What might get in my way' })} lines={1} />
+        <Section y={79} label={t({ fr: 'Dans ce cas, je', en: 'If so, I will' })} lines={1} />
+        <Section y={90.5} label={t({ fr: 'Premier pas, et quand', en: 'First step, and when' })} lines={1} />
       </>
     )
   },

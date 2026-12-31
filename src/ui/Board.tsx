@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import type { Booklet } from '../booklet'
 import { findPage } from '../catalog'
+import { useT, type Localized } from '../i18n'
 import { PagePreview, Sheet } from '../Sheet'
 import type { Week } from '../week'
 import { readDrag, startDrag } from './dnd'
@@ -17,29 +18,35 @@ interface Props {
 
 /** Le livret ouvert à plat : l'extérieur d'abord, puis les trois doubles pages intérieures. */
 const SPREADS = [
-  { pages: [7, 0], captions: ['Dos', 'Couverture'] },
-  { pages: [1, 2], captions: ['2', '3'] },
-  { pages: [3, 4], captions: ['4', '5'] },
-  { pages: [5, 6], captions: ['6', '7'] },
+  [7, 0],
+  [1, 2],
+  [3, 4],
+  [5, 6],
 ]
+
+const CAPTIONS: Record<number, Localized> = {
+  0: { fr: 'Couverture', en: 'Front cover' },
+  7: { fr: 'Dos', en: 'Back cover' },
+}
 
 export function Board(props: Props) {
   const { booklet, week } = props
+  const t = useT()
   const [view, setView] = useState<'booklet' | 'sheet'>('booklet')
   return (
-    <section class="board" aria-label="Aperçu">
+    <section class="board" aria-label={t({ fr: 'Aperçu', en: 'Preview' })}>
       <div class="board-bar">
-        <div class="switch" role="group" aria-label="Type d’aperçu">
+        <div class="switch" role="group" aria-label={t({ fr: 'Type d’aperçu', en: 'Preview type' })}>
           <button type="button" aria-pressed={view === 'booklet'} onClick={() => setView('booklet')}>
-            Livret plié
+            {t({ fr: 'Livret plié', en: 'Folded booklet' })}
           </button>
           <button type="button" aria-pressed={view === 'sheet'} onClick={() => setView('sheet')}>
-            Feuille A4
+            {t({ fr: 'Feuille A4', en: 'A4 sheet' })}
           </button>
         </div>
         <label class="marks">
           <input type="checkbox" checked={booklet.marks} onChange={(e) => props.onMarks(e.currentTarget.checked)} />
-          Repères de pli et de coupe
+          {t({ fr: 'Repères de pli et de coupe', en: 'Fold and cut marks' })}
         </label>
       </div>
       {view === 'sheet' ? (
@@ -48,10 +55,10 @@ export function Board(props: Props) {
         </div>
       ) : (
         <div class="spreads">
-          {SPREADS.map(({ pages, captions }) => (
+          {SPREADS.map((pages) => (
             <div class="spread" key={pages[0]}>
-              {pages.map((index, side) => (
-                <BoardPage key={index} {...props} index={index} caption={captions[side]} />
+              {pages.map((index) => (
+                <BoardPage key={index} {...props} index={index} />
               ))}
             </div>
           ))}
@@ -61,16 +68,18 @@ export function Board(props: Props) {
   )
 }
 
-function BoardPage({ booklet, week, selected, onSelect, onSwap, onDropPage, index, caption }: Props & { index: number; caption: string }) {
+function BoardPage({ booklet, week, selected, onSelect, onSwap, onDropPage, index }: Props & { index: number }) {
+  const t = useT()
   const [over, setOver] = useState(false)
   const slot = booklet.slots[index]
+  const page = findPage(slot.page)
   return (
     <div
       role="button"
       tabIndex={0}
       class={`board-page${over ? ' over' : ''}`}
       aria-pressed={selected === index}
-      aria-label={`Page ${index + 1} : ${findPage(slot.page)?.name ?? ''}`}
+      aria-label={`Page ${index + 1}${t({ fr: ' : ', en: ': ' })}${page ? t(page.name) : ''}`}
       draggable
       onClick={() => onSelect(index)}
       onKeyDown={(e) => {
@@ -94,7 +103,7 @@ function BoardPage({ booklet, week, selected, onSelect, onSwap, onDropPage, inde
       }}
     >
       <PagePreview slot={slot} week={week} ink={booklet.ink} />
-      <span class="caption">{caption}</span>
+      <span class="caption">{index in CAPTIONS ? t(CAPTIONS[index]) : index + 1}</span>
     </div>
   )
 }

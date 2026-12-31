@@ -151,7 +151,7 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 28px;
+  gap: 10px 20px;
   min-height: 68px;
   padding: 0 20px;
   background: var(--paper);
@@ -169,8 +169,8 @@ button:disabled {
 
 .week-name {
   display: grid;
-  min-width: 190px;
-  padding: 2px 6px;
+  min-width: 186px;
+  padding: 2px 4px;
   border: 0;
   border-radius: var(--radius);
   background: none;
@@ -528,9 +528,10 @@ button:disabled {
   box-shadow: 0 2px 5px rgb(4 30 23 / 0.35);
 }
 
-/* ---------- Pliage ---------- */
+/* ---------- Pliage et code source ---------- */
 
-.folding {
+.folding,
+.own-version {
   display: grid;
   gap: 16px;
   width: 100%;
@@ -606,6 +607,41 @@ button:disabled {
   fill: var(--text);
 }
 
+.own-version p {
+  max-width: 68ch;
+}
+
+.own-version-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.on-mat {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgb(220 239 232 / 0.5);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.on-mat:hover {
+  border-color: var(--mat-text);
+}
+
+.on-mat.strong {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--text);
+}
+
+.on-mat:focus-visible {
+  outline-color: #8fc3ff;
+}
+
 /* ---------- Réglages de la page ---------- */
 
 .editor {
@@ -673,11 +709,13 @@ button:disabled {
 
 /* ---------- Petits écrans ---------- */
 
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .header {
     padding-bottom: 10px;
   }
+}
 
+@media (max-width: 1180px) {
   .layout {
     grid-template-columns: 300px minmax(0, 1fr);
   }

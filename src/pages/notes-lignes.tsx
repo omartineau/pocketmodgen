@@ -3,11 +3,11 @@ import { BOTTOM, Heading, Rules } from '../kit'
 
 export default definePage({
   id: 'notes-lignes',
-  name: 'Notes lignées',
-  category: 'Notes',
-  summary: 'Des lignes, avec ou sans titre.',
+  name: { fr: 'Notes lignées', en: 'Lined notes' },
+  category: 'notes',
+  summary: { fr: 'Des lignes, avec ou sans titre.', en: 'Lines, with or without a title.' },
   order: 1,
-  fields: [{ key: 'titre', label: 'Titre', kind: 'text', default: 'Notes', placeholder: 'Sans titre' }],
+  fields: [{ key: 'titre', label: { fr: 'Titre', en: 'Title' }, kind: 'text', default: { fr: 'Notes', en: 'Notes' }, placeholder: { fr: 'Sans titre', en: 'No title' } }],
   Page({ week, values }) {
     return (
       <>
