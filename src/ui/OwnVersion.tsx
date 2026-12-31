@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks'
 import { copyText } from '../clipboard'
 import { useLang, useT } from '../i18n'
 import { buildPrompt } from '../prompt'
-import { REPO } from '../site'
+import { AUTHOR_URL, AUTHORS, REPO } from '../site'
 
 export function OwnVersion() {
   const t = useT()
@@ -52,6 +52,14 @@ export function OwnVersion() {
         <summary>{t({ fr: 'Lire le prompt', en: 'Read the prompt' })}</summary>
         <pre>{prompt}</pre>
       </details>
+      <p class="credit">
+        <span>
+          {t({ fr: 'Créé par', en: 'Created by' })} {AUTHORS.join(t({ fr: ' et ', en: ' and ' }))}
+        </span>{' '}
+        <a href={AUTHOR_URL} target="_blank" rel="noopener">
+          {new URL(AUTHOR_URL).host}
+        </a>
+      </p>
     </section>
   )
 }
