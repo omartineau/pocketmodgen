@@ -14,7 +14,7 @@ interface PageProps {
 }
 
 /** Contenu d'une page, sans cadre ni fond : utilisable à l'écran comme sur la feuille. */
-function PageContent({ slot, week, ink }: PageProps) {
+export function PageContent({ slot, week, ink }: PageProps) {
   const lang = useLang()
   const t = useT()
   const page = findPage(slot.page)

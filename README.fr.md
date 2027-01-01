@@ -24,6 +24,8 @@ Le [site](https://pocketgen.cigogne.net/) montre le pliage en 30 secondes de vid
 
 Envie d'un livret plus doux ? Coche « Coins arrondis » : de légers pointillés montrent où couper les coins extérieurs une fois le livret plié.
 
+Envie de le protéger ? En bas du site, « Une couverture pour mon livret » donne un patron à taille réelle (PDF, en français ou en anglais) pour une couverture faite d'une pochette plastique fine et d'un cordon. Tu peux toujours écrire sur toutes les pages, et la couverture ressert d'une semaine à l'autre.
+
 La semaine suivante, rouvre l'outil : ta composition est gardée et les dates sont à jour.
 
 L'interface et les pages existent en 28 langues : les 24 langues officielles de l'Union européenne, le norvégien, l'islandais, l'ukrainien et le portugais du Brésil. L'outil suit la langue du navigateur ; le menu en haut à droite permet d'en changer, et ce choix est retenu.

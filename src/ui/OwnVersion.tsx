@@ -1,7 +1,6 @@
 import { useState } from 'preact/hooks'
 import { useLang, useT } from '../i18n'
 import { buildPrompt } from '../prompt'
-import { AUTHOR_URL, AUTHORS, REPO } from '../site'
 import { CopyPrompt } from './CopyPrompt'
 
 export function OwnVersion() {
@@ -34,19 +33,7 @@ export function OwnVersion() {
         prompt={buildPrompt(wish, lang)}
         button="on-mat strong"
         done={t({ fr: 'Il ne reste qu’à le coller dans ton IA.', en: 'Now paste it into your AI.' })}
-      >
-        <a class="on-mat" href={REPO} target="_blank" rel="noopener">
-          {t({ fr: 'Voir le code sur GitHub', en: 'See the code on GitHub' })}
-        </a>
-      </CopyPrompt>
-      <p class="credit">
-        <span>
-          {t({ fr: 'Créé par {a} et {b}', en: 'Created by {a} and {b}' }, { a: AUTHORS[0], b: AUTHORS[1] })}
-        </span>{' '}
-        <a href={AUTHOR_URL} target="_blank" rel="noopener">
-          {new URL(AUTHOR_URL).host}
-        </a>
-      </p>
+      />
     </section>
   )
 }

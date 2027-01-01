@@ -1,5 +1,4 @@
 import { fontFiles, FONTS, type FontId } from './fonts'
-import { SHEET } from './imposition'
 
 async function toBase64(url: string): Promise<string> {
   const response = await fetch(url)
@@ -10,18 +9,19 @@ async function toBase64(url: string): Promise<string> {
   return btoa(binary)
 }
 
-/** Convertit la feuille affichée en PDF vectoriel, dans le navigateur. */
-export async function buildPdf(sheet: SVGElement, title: string): Promise<Blob> {
+/** Convertit une feuille affichée, dessinée en millimètres, en PDF vectoriel, dans le navigateur. */
+export async function buildPdf(sheet: SVGSVGElement, title: string): Promise<Blob> {
   // Chargées à la demande : ces bibliothèques pèsent plus lourd que le reste de l'application.
   const [{ jsPDF }, { svg2pdf }] = await Promise.all([import('jspdf'), import('svg2pdf.js')])
-  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true })
+  const { width, height } = sheet.viewBox.baseVal
+  const doc = new jsPDF({ orientation: width > height ? 'landscape' : 'portrait', unit: 'mm', format: 'a4', compress: true })
   doc.setProperties({ title })
   for (const [id, url] of Object.entries(fontFiles())) {
     const { family } = FONTS[id as FontId]
     doc.addFileToVFS(`${family}.ttf`, await toBase64(url))
     doc.addFont(`${family}.ttf`, family, 'normal')
   }
-  await svg2pdf(sheet, doc, { x: 0, y: 0, width: SHEET.width, height: SHEET.height })
+  await svg2pdf(sheet, doc, { x: 0, y: 0, width, height })
   return doc.output('blob')
 }
 

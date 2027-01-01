@@ -13,8 +13,10 @@ import { shareUrl, takeLink, useBooklet } from '../store'
 import { defaultWeek, shiftWeek, weekId } from '../week'
 import { AiDialog } from './AiDialog'
 import { Board } from './Board'
+import { Cover } from './Cover'
 import { Editor } from './Editor'
 import { FoldingSteps } from './FoldingSteps'
+import { Footer } from './Footer'
 import { Header } from './Header'
 import { Intro, introSeen } from './Intro'
 import { Library } from './Library'
@@ -101,7 +103,7 @@ export function App({ initialLang }: { initialLang: Lang }) {
     setMessage(null)
     const name = `pocketmod-${weekId(week)}`
     try {
-      const sheet = document.getElementById(PRINT_SHEET_ID) as unknown as SVGElement
+      const sheet = document.getElementById(PRINT_SHEET_ID) as unknown as SVGSVGElement
       download(await buildPdf(sheet, name), `${name}.pdf`)
     } catch (error) {
       console.error(error)
@@ -157,7 +159,9 @@ export function App({ initialLang }: { initialLang: Lang }) {
               onCorners={(corners) => set({ corners })}
             />
             <FoldingSteps corners={booklet.corners} />
+            <Cover week={week} ink={booklet.ink} />
             <OwnVersion />
+            <Footer />
           </div>
           <Editor
             key={`${selected}:${booklet.slots[selected].page}`}

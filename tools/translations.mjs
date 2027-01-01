@@ -7,8 +7,8 @@
 import { globSync, readdirSync, readFileSync } from 'node:fs'
 
 const root = new URL('..', import.meta.url).pathname
-/** Écrits en français et en anglais seulement : ils s'adressent aux IA. */
-const FOR_AI = ['src/guide.ts', 'src/prompt.ts']
+/** Écrits en français et en anglais seulement : les textes pour les IA, et la fiche de la couverture. */
+const TWO_LANGUAGES = ['src/guide.ts', 'src/prompt.ts', 'src/CoverSheet.tsx']
 const STRING = String.raw`'((?:[^'\\]|\\.)*)'`
 const PAIR = new RegExp(String.raw`\{\s*fr:\s*${STRING},\s*en:\s*${STRING},?\s*\}`, 'g')
 const unescape = (text) => text.replace(/\\n/g, '\n').replace(/\\(.)/g, '$1')
@@ -16,7 +16,7 @@ const unescape = (text) => text.replace(/\\n/g, '\n').replace(/\\(.)/g, '$1')
 export function sourceTexts() {
   const texts = new Map()
   for (const file of globSync('src/**/*.{ts,tsx}', { cwd: root }).sort()) {
-    if (FOR_AI.includes(file)) continue
+    if (TWO_LANGUAGES.includes(file)) continue
     for (const [, fr, en] of readFileSync(root + file, 'utf8').matchAll(PAIR)) {
       const key = unescape(en)
       if (!key) continue

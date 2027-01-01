@@ -24,6 +24,8 @@ The [site](https://pocketgen.cigogne.net/) shows a 30-second video of the foldin
 
 Want a softer booklet? Tick "Rounded corners": light dotted lines show where to cut the outer corners once it is folded.
 
+Want to protect it? At the bottom of the site, "A cover for my booklet" gives you a full-size template (PDF, in French or English) for a cover made from a thin plastic folder and a cord. You can still write on every page, and the cover is reused from week to week.
+
 Next week, open the tool again: your booklet is still there and the dates are up to date.
 
 The interface and the pages come in 28 languages: the 24 official languages of the European Union, Norwegian, Icelandic, Ukrainian and Brazilian Portuguese. The tool follows your browser's language; the menu at the top right switches it, and your choice is remembered.
