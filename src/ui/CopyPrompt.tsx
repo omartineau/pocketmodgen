@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact'
 import { useState } from 'preact/hooks'
 import { copyText } from '../clipboard'
 import { useT } from '../i18n'
@@ -9,12 +8,10 @@ interface Props {
   done: string
   /** Apparence du bouton, selon le fond. */
   button: string
-  /** Autres actions, à côté du bouton de copie. */
-  children?: ComponentChildren
 }
 
 /** Bouton de copie d'un prompt, avec son texte complet à déplier. */
-export function CopyPrompt({ prompt, done, button, children }: Props) {
+export function CopyPrompt({ prompt, done, button }: Props) {
   const t = useT()
   // On retient le prompt copié : s'il change ensuite, le bouton redevient « Copier le prompt ».
   const [result, setResult] = useState<{ prompt: string; ok: boolean } | null>(null)
@@ -26,7 +23,6 @@ export function CopyPrompt({ prompt, done, button, children }: Props) {
         <button type="button" class={button} onClick={async () => setResult({ prompt, ok: await copyText(prompt) })}>
           {status === 'copied' ? t({ fr: 'Prompt copié', en: 'Prompt copied' }) : t({ fr: 'Copier le prompt', en: 'Copy the prompt' })}
         </button>
-        {children}
       </div>
       <p role="status" hidden={status === 'idle'}>
         {status === 'copied'
